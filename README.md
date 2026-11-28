@@ -133,7 +133,7 @@ Les découpes sont sauvegardées automatiquement, et peuvent être **exportées 
 
 ## Autres serveurs et clients
 
-L'outil fonctionne avec **tout client FFXI qui contient encore les fichiers de dialogue français**, et avec tout chargeur qui utilise **XIPivot** (Ashita ; XIPivot existe aussi pour Windower, voir sa documentation pour l'emplacement des overlays).
+L'outil fonctionne avec **tout client FFXI qui contient encore les fichiers de dialogue français**, et avec tout launcher qui utilise **XIPivot** (Ashita ; XIPivot existe aussi pour Windower, voir sa documentation pour l'emplacement des overlays).
 
 * **Les DAT de ce dépôt correspondent au client Horizon** à la date indiquée dans les versions publiées. Pour un autre serveur ou une autre version du client, **régénérez-les avec l'outil** (*Réglages* → votre dossier de jeu, puis *Traiter toutes les zones*). Un DAT d'une autre version risque d'afficher des répliques décalées.
 * Le serveur doit envoyer les mêmes numéros de messages que le client : c'est le cas quand le client et le serveur sont à jour l'un par rapport à l'autre.
