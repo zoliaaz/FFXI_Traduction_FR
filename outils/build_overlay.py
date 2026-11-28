@@ -161,9 +161,14 @@ def valider_texte(en_raw, texte):
         b = encode(texte)
     except EncodeError as e:
         return None, str(e)
-    toks, _ = tokenize(b + b"\x00")
-    if b"\x00" in b:
-        return None, "octet nul interdit dans le texte"
+    toks, reste = tokenize(b + b"\x00")
+    # Un octet 0 DANS une balise (ex. <0A:00>, champ d'objet) est normal : seul un
+    # terminateur isolé (balise <00> tapée à la main) coupe la ligne en plein milieu.
+    if reste:
+        return None, ("balise <00> interdite : en jeu, elle marque la fin de la ligne "
+                      "et couperait la phrase (supprimez-la)")
+    if b"".join(toks) != b:
+        return None, "balise incomplète à la fin du texte (un code attend un paramètre)"
     t_txt = decode(b + b"\x00")
     e_txt = decode(en_raw)
     why = incompatibilite(e_txt, t_txt)
