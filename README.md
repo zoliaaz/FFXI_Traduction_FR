@@ -2,14 +2,12 @@
 
 # Final Fantasy XI en français (Horizon XI)
 
-⚠En cours de traduction, principalement pour les missions qu'il faut délimiter à la main. C'est un travail volontaire soyez patients.  
+⚠En cours de traduction, principalement pour les missions qu'il faut délimiter à la main. C'est un travail volontaire soyez patients.
 
-
-Remet en jeu la **traduction française officielle** des dialogues de Final Fantasy XI. Square Enix a arrêté la version française, mais les textes sont toujours présents dans le client.  
-
+Remet en jeu la **traduction française officielle** des dialogues de Final Fantasy XI. Square Enix a arrêté la version française, mais les textes sont toujours présents dans le client.
 
 - Des DAT prêts à l'emploi, en deux versions :- **`Traduction des zones complètes/`** : tous les dialogues ayant une VF officielle ;
-- **`Traduction que des missions/`** : seulement les scènes de mission, le reste du jeu reste en anglais.
+- **`Traduction que des missions/`** : seulement les scènes de mission, le reste du jeu reste en anglais. ([voir l'avancé de la traduction](#Traduction-des-missions-en-cours:))
 - L'outil **Traduction FFXI** les réimplantes dans les DAT anglaise et  permet de corriger les traductions avec une interface facile d'utilisation.
 
 Conçu pour **Horizon XI**, utilisable avec d'autres serveurs ou clients (voir [Autres serveurs](#autres-serveurs-et-clients)).
@@ -29,23 +27,27 @@ Les DAT traduits ne remplacent **aucun fichier du jeu**. Ils sont chargés par *
 | `Traduction des zones complètes` | toutes les zones : PNJ, quêtes, missions… (pas les items)                     |
 | `Traduction que des missions`     | uniquement les scènes de mission déjà délimitées ; tout le reste en anglais |
 
+```
+Chacun contient un dossier **`traduction_fr`** : c'est lui qui sert d'overlay. Les deux versions portent volontairement le même nom, une seule peut donc être installée à la fois.
+```
 
-	Chacun contient un dossier **`traduction_fr`** : c'est lui qui sert d'overlay. Les deux versions portent volontairement le même nom, une seule peut donc être installée à la fois.
-3. **Copiez ce dossier `traduction_fr` entier** dans le dossier des overlays de Pivot :
+1. **Copiez ce dossier `traduction_fr` entier** dans le dossier des overlays de Pivot :
 
-		HorizonXI\Game\polplugins\DATs\traduction_fr\L'arborescence doit être conservée. Par exemple :`...\DATs\traduction_fr\ROM2\18\57.DAT` (Norg).Un `57.DAT` posé seul à la racine ne serait pas pris en compte.**Pour changer de version**, remplacez simplement ce dossier par celui de l'autre version.
-4. **Activez l'overlay:**   
-Dans le **launcher Horizon:** **Settings > Pivot** : cochez `traduction_fr`.  
+		 HorizonXI\Game\polplugins\DATs\traduction_fr\L'arborescence doit être conservée. Par exemple :`...\DATs\traduction_fr\ROM2\18\57.DAT` (Norg).Un `57.DAT` posé seul à la racine ne serait pas pris en compte.**Pour changer de version**, remplacez simplement ce dossier par celui de l'autre version.
+2. **Activez l'overlay:**  
+  Dans le **launcher Horizon:** **Settings > Pivot** : cochez `traduction_fr`.
+
 
 *Sans le launcher :* ajoutez une ligne dans `HorizonXI\Game\config\pivot\pivot.ini`, section `[overlays]`, en suivant la numérotation existante :
 
-		[overlays]  
+```
+[overlays]  
+```
+
 0=horizonoverrides  
 1=xiview  
 2=ffxi-map-dats  
-3=traduction_fr
-5. **Relancez le jeu** : un simple changement de zone ne suffit pas, il faut se déconnecter puis relancer.
-
+3=traduction_fr5. **Relancez le jeu** : un simple changement de zone ne suffit pas, il faut se déconnecter puis relancer.
 
 **Revenir à l'anglais** : décochez `traduction_fr` dans le menu Pivot, puis relancez le jeu.
 
@@ -68,7 +70,7 @@ Dans le **launcher Horizon:** **Settings > Pivot** : cochez `traduction_fr`.
 - les **noms d'objets** et d'objets clés. Ils restent en anglais, y compris au milieu d'une phrase française (« … qu'on ne peut ouvrir qu'avec *Sahagin Key*. »). C'est volontaire : le format français de ces champs bloque le client anglais ;
 - les **menus**, l'**interface**, les **noms** des PNJ, des monstres et des zones, les **messages de combat** et les messages système généraux ;
 - le **contenu sorti après l'arrêt de la VF** (environ 2014), qui n'a pas de traduction officielle. On peut le traduire soi-même avec l'outil ;
-- les zones 256 et plus (Adoulin…). 
+- les zones 256 et plus (Adoulin…).
 - le contenu spécifique à HorizonXI
 
 **Petites imperfections connues** :
@@ -96,8 +98,7 @@ Indiquez le dossier du jeu (le dossier d'installation suffit, `FINAL FANTASY XI`
 
 <img src="captures/reglages.jpg" width="640" alt="Onglet Réglages">
 
-### Menu: Zones : 
-
+### Menu: Zones :
 - **Traiter toutes les zones** aligne la VF officielle sur l'anglais actuel, puis écrit les DAT. Comptez 3 à 7 minutes par zone, soit 15 à 20 heures pour tout faire.
 - **On peut arrêter à tout moment** : les zones finies sont gardées, et une relance reprend là où le traitement s'était arrêté. L'option *Arrêt après X h* permet de le faire tourner par tranches.
 - **Après une mise à jour du jeu**, seules les zones dont le fichier a changé sont refaites (état *à refaire*).
@@ -121,8 +122,8 @@ Indiquez le dossier du jeu (le dossier d'installation suffit, `FINAL FANTASY XI`
 <img src="captures/traduction.jpg" width="700" alt="Onglet Traduction : modification d'une réplique">
 
 ###
-### Menu: Missions : traduire seulement les scénarios
 
+### Menu: Missions : traduire seulement les scénarios
 
 Pour jouer avec seulement les missions en français:
 
@@ -143,7 +144,7 @@ Les découpes sont sauvegardées automatiquement, et peuvent être **exportées 
 
 L'outil fonctionne avec **tout client FFXI qui contient encore les fichiers de dialogue français**, et avec tout launcher qui utilise **XIPivot** (Ashita ; XIPivot existe aussi pour Windower, voir sa documentation pour l'emplacement des overlays).
 
-- **Les DAT de ce dépôt correspondent au client Horizon** à la date indiquée dans les versions publiées. Pour un autre serveur ou une autre version du client,** traduisez****-les avec l'outil** (*Réglages* → votre dossier de jeu, puis *Traiter toutes les zones*). Un DAT d'une autre version risque d'afficher des répliques décalées.
+- **Les DAT de ce dépôt correspondent au client Horizon** à la date indiquée dans les versions publiées. Pour un autre serveur ou une autre version du client,\*\* traduisez\*\*\*\*-les avec l'outil\*\* (*Réglages* → votre dossier de jeu, puis *Traiter toutes les zones*). Un DAT d'une autre version risque d'afficher des répliques décalées.
 
 ---
 
@@ -158,16 +159,31 @@ L'outil fonctionne avec **tout client FFXI qui contient encore les fichiers de d
 ## Structure du dépôt
 
 ```
-Traduction des zones complètes/  
-  traduction_fr/          DAT traduits, toutes les zones (à copier dans Pivot)  
-Traduction que des missions/  
-  traduction_fr/          DAT traduits, missions seulement (à copier dans Pivot)  
-Lancer_Traduction.bat     lance l'outil  
-outils/                   l'outil (Python, bibliothèque standard uniquement)  
+Traduction des zones complètes/        
+  traduction_fr/          DAT traduits, toutes les zones (à copier dans Pivot)        
+Traduction que des missions/        
+  traduction_fr/          DAT traduits, missions seulement (à copier dans Pivot)        
+Lancer_Traduction.bat     lance l'outil        
+outils/                   l'outil (Python, bibliothèque standard uniquement)        
 captures/                 images de ce README
 ```
 
 Le dossier de travail de l'outil (zones traitées, traductions perso, missions, sauvegardes) se trouve là où vous l'avez choisi dans les Réglages.
+
+## Traduction des missions en cours:
+
+
+
+| Mission   | Traduit |
+|-----------|---------|
+| Windurst  |    |
+| Bastok    |    |
+| Sandy     |    |
+| Zilart    |    |
+| CoP       |    |
+| Whitegate |    |
+
+  
 
 ---
 
