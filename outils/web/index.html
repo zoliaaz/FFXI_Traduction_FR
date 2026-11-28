@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traduction FFXI</title>
+<style>
+:root{
+  --bg:#f6f5f1; --panel:#ffffff; --ink:#1d1f24; --muted:#6b6f78; --line:#e3e1da;
+  --accent:#2f5d8a; --accent-ink:#fff; --chip:#eef1f6; --chip-ink:#2f3b4d;
+  --se:#2e7d4f; --mod:#b7791f; --perso:#6b46c1; --en:#8a8f98; --err:#b42318; --ok:#2e7d4f;
+  --code:#f1f0ea;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#16181c; --panel:#1f2228; --ink:#e7e8ea; --muted:#9aa0aa; --line:#2e323a;
+    --accent:#6ea3d8; --accent-ink:#0d1117; --chip:#2a3140; --chip-ink:#cdd6e4; --code:#262a31;
+    --se:#5fbf86; --mod:#e0a84a; --perso:#a58bf0; --en:#8a8f98; --err:#f07a70; --ok:#5fbf86; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,"Segoe UI",sans-serif}
+header{display:flex;align-items:center;gap:24px;padding:12px 20px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header h1{font-size:17px;margin:0;font-weight:650;letter-spacing:.2px}
+nav{display:flex;gap:4px}
+nav button{background:none;border:0;padding:8px 14px;border-radius:8px;color:var(--muted);font:inherit;cursor:pointer}
+nav button.on{background:var(--chip);color:var(--ink);font-weight:600}
+main{max-width:1200px;margin:0 auto;padding:20px}
+section{display:none} section.on{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button.b{background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+button.b2{background:var(--chip);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 12px;font:inherit;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+textarea{width:100%;min-height:90px;font-family:ui-monospace,Consolas,monospace;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{color:var(--muted);font-weight:600;font-size:13px}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid currentColor}
+.st-fait{color:var(--ok)} .st-a_faire{color:var(--muted)} .st-modifie{color:var(--mod)}
+.o-se{color:var(--se)} .o-se_modifiee{color:var(--mod)} .o-perso{color:var(--perso)} .o-anglais{color:var(--en)}
+pre.log{background:var(--code);border-radius:8px;padding:10px;max-height:260px;overflow:auto;font-size:13px;margin:10px 0 0;white-space:pre-wrap}
+.ligne{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.ligne .tete{display:flex;gap:10px;align-items:center;margin-bottom:6px;color:var(--muted);font-size:13px}
+.ligne .tete .sp{flex:1}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:800px){.cols{grid-template-columns:1fr}}
+.lab{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.txt{white-space:pre-wrap;word-break:break-word}
+.chip{display:inline-block;background:var(--chip);color:var(--chip-ink);border-radius:5px;padding:0 5px;margin:0 1px;font-size:12px;line-height:18px;vertical-align:1px;cursor:default}
+.ins .chip{cursor:pointer;outline:1px dashed transparent}
+.ins .chip:hover{outline-color:var(--accent)}
+.edit{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.msg{font-size:13px;margin-left:6px} .msg.err{color:var(--err)} .msg.ok{color:var(--ok)}
+.ctx{background:var(--code);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:13px}
+.ctx div{padding:3px 0;border-bottom:1px solid var(--line)} .ctx div.cur{font-weight:650}
+.muted{color:var(--muted)} .sep{flex:1}
+.pager{display:flex;gap:8px;align-items:center;justify-content:center;margin:14px 0}
+h2{font-size:16px;margin:0 0 10px}
+ol li{margin-bottom:6px} code{background:var(--code);padding:1px 5px;border-radius:4px}
+.nom{cursor:pointer;border-bottom:1px dotted var(--muted)}
+.pager input{width:64px;text-align:center}
+th.tri{cursor:pointer;user-select:none} th.tri:hover{color:var(--ink)}
+th.tri::after{content:attr(data-sens);margin-left:3px;font-size:10px}
+td.date{font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+td.date.vieux{color:var(--mod);font-weight:600}
+.ml{display:grid;grid-template-columns:64px 1fr 1fr 150px;gap:10px;align-items:start;padding:6px 8px;border-bottom:1px solid var(--line);font-size:14px}
+.ml.in{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.ml.cible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:6px}
+.ml .id{color:var(--muted);font-variant-numeric:tabular-nums}
+.res{padding:6px 8px;border-bottom:1px solid var(--line);cursor:pointer;display:grid;grid-template-columns:54px 64px 1fr;gap:8px;font-size:14px}
+.res:hover{background:var(--chip)}
+.res .badge,.ml .badge{align-self:start;justify-self:start}
+@media (max-width:800px){.ml{grid-template-columns:50px 1fr}.ml .fr{grid-column:2}.ml .act{grid-column:2}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Traduction FFXI</h1>
+  <nav>
+    <button data-tab="zones" class="on">Zones</button>
+    <button data-tab="trad">Traduction</button>
+    <button data-tab="missions">Missions</button>
+    <button data-tab="reglages">Réglages</button>
+    <button data-tab="aide">Aide</button>
+  </nav>
+</header>
+<main>
+<datalist id="zlist"></datalist>
+
+<!-- ============================== ZONES -->
+<section id="zones" class="on">
+  <div class="card">
+    <h2>Traitement automatique (alignement + DAT)</h2>
+    <div class="row">
+      <button class="b" id="lotTout">Traiter toutes les zones</button>
+      <button class="b2" id="lotSel">Traiter les zones cochées</button>
+      <button class="b2" id="zSelVider" style="display:none" title="Décocher toutes les zones">✕ Décocher</button>
+      <label class="muted">Arrêt après <input id="maxh" type="number" min="0" step="0.5" style="width:70px" placeholder="—"> h</label>
+      <span class="sep"></span>
+      <button class="b2" id="lotStop" disabled>Arrêter</button>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button class="b" id="genTout" title="Réécrit le DAT de chaque zone déjà traitée avec vos traductions, selon le mode (tout / missions seulement). Rapide : pas de réalignement.">Générer tous les DAT</button>
+      <span class="muted" style="font-size:13px">Mode actuel : <b id="modeZ">—</b> (à changer dans l'onglet Missions)</span>
+      <span id="genMsg" class="msg"></span>
+    </div>
+    <div class="muted" style="margin-top:8px;font-size:13px">Vous pouvez arrêter à tout moment : les zones finies sont gardées, seule la zone en cours sera refaite. Les zones déjà faites sont sautées.</div>
+    <pre class="log" id="log">—</pre>
+  </div>
+  <div class="card">
+    <div class="row" style="margin-bottom:8px"><h2 style="margin:0">Zones</h2>
+      <input id="zq" type="search" placeholder="Rechercher une zone : nom, n° ou DAT…" style="flex:1;min-width:200px;max-width:380px">
+      <span class="sep"></span>
+      <label class="muted"><input type="checkbox" id="seulFaites"> seulement traitées</label></div>
+    <table>
+      <thead><tr><th></th><th class="tri" data-tri="zone">N°</th><th class="tri" data-tri="nom">Nom</th><th>DAT anglais</th><th class="tri" data-tri="statut">État</th><th class="num">FR / total</th><th class="num">Sans VF</th><th class="num">Refus</th><th class="num">Perso</th><th class="tri" data-tri="date_traitement" title="Date du dernier alignement de la zone">Traitée le</th><th class="tri" data-tri="date_dat" title="Date de la dernière génération du DAT traduit">DAT le</th><th></th></tr></thead>
+      <tbody id="ztab"></tbody>
+    </table>
+    <div class="muted" style="font-size:12px;margin-top:8px">Cliquez un en-tête (N°, Nom, État, dates) pour trier. Une date de DAT <span style="color:var(--mod);font-weight:600">en orange</span> = DAT plus ancien que le fichier du jeu (à régénérer). Historique détaillé des traitements : <code id="histo">historique.csv</code></div>
+  </div>
+</section>
+
+<!-- ============================== TRADUCTION -->
+<section id="trad">
+  <div class="card">
+    <div class="row">
+      <input class="zpick" data-for="tzone" list="zlist" type="search" placeholder="Zone (tapez un nom)…" style="width:200px">
+      <select id="tzone"></select>
+      <select id="tfiltre">
+        <option value="tout">Toutes les lignes</option>
+        <option value="sans_vf">À traduire (pas de VF officielle)</option>
+        <option value="refus">VF refusée (structure différente)</option>
+        <option value="anglais">Encore en anglais (tout)</option>
+        <option value="technique">Lignes techniques (rien à traduire)</option>
+        <option value="faible">Confiance faible</option>
+        <option value="se">VF SE</option>
+        <option value="se_modifiee">SE modifiée</option>
+        <option value="perso">Perso</option>
+        <option value="commun">Lignes communes (toutes zones)</option>
+      </select>
+      <input id="tq" placeholder="Rechercher (anglais ou français)…" style="flex:1;min-width:200px">
+      <button class="b2" id="tgo">Chercher</button>
+      <button class="b" id="tgen" title="Écrit le DAT de la zone avec vos traductions">Générer le DAT</button>
+    </div>
+    <div class="row muted" style="margin-top:8px;font-size:13px">
+      <label><input type="checkbox" id="tmasq" checked> Masquer les lignes communes à toutes les zones</label>
+      <span class="sep"></span>
+      <span class="badge o-se">SE</span> officielle
+      <span class="badge o-se_modifiee">SE modifiée</span>
+      <span class="badge o-perso">Perso</span>
+      <span class="badge o-anglais">Anglais</span>
+      <span class="badge" style="color:var(--muted)">commune</span>
+    </div>
+    <div id="gmsg" class="msg"></div>
+  </div>
+  <div class="pager pg"></div>
+  <div id="tlist"></div>
+  <div class="pager pg"></div>
+</section>
+
+<!-- ============================== MISSIONS -->
+<section id="missions">
+  <div class="card">
+    <h2>Mode de génération</h2>
+    <div class="row">
+      <label><input type="radio" name="mode" value="tout"> Tout traduire</label>
+      <label><input type="radio" name="mode" value="missions"> Missions seulement <span class="muted">(le reste du jeu reste en anglais)</span></label>
+      <span class="sep"></span>
+      <button class="b" id="mAppl">Générer tous les DAT</button>
+    </div>
+    <div id="mModeMsg" class="msg" style="display:block;margin-top:6px"></div>
+  </div>
+  <div class="card">
+    <h2>Délimiter une mission</h2>
+    <div class="row">
+      <input class="zpick" data-for="mzone" list="zlist" type="search" placeholder="Zone (tapez un nom)…" style="width:200px">
+      <select id="mzone"></select>
+      <input id="mq" placeholder="Une phrase de la scène, même approximative (anglais ou français)…" style="flex:1;min-width:240px">
+      <button class="b2" id="mgo">Chercher</button>
+    </div>
+    <div class="muted" style="font-size:13px;margin-top:6px">Ex. recopiée d'une vidéo ou du log de chat. Cliquez un résultat pour afficher la scène, puis marquez la 1re et la dernière ligne.</div>
+    <div id="mres" style="margin-top:10px"></div>
+    <div id="mnav" style="display:none;margin-top:12px">
+      <div class="row" style="margin-bottom:8px">
+        <button class="b2" id="mup">▲ 20 lignes avant</button>
+        <span class="sep"></span>
+        <span class="muted">Début : <b id="mdeb">—</b> · Fin : <b id="mfin">—</b></span>
+      </div>
+      <div id="mlignes"></div>
+      <div class="row" style="margin-top:8px"><button class="b2" id="mdown">▼ 20 lignes après</button></div>
+      <div class="row" style="margin-top:12px">
+        <input id="mnom" placeholder="Nom (ex. ZM2 - Welcome t'Norg)" style="flex:1;min-width:220px">
+        <select id="mext"></select>
+        <button class="b" id="msave">Enregistrer la mission</button>
+        <span id="mmsg" class="msg"></span>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="row" style="margin-bottom:8px"><h2 style="margin:0">Missions marquées</h2><span class="sep"></span>
+      <button class="b2" id="mExp" title="Télécharge un fichier avec toutes les découpes de missions">Exporter</button>
+      <button class="b2" id="mImp" title="Recharge un fichier exporté (fusion, sans doublons)">Importer…</button>
+      <input type="file" id="mFich" accept=".json,application/json" style="display:none">
+    </div>
+    <div id="mSauvMsg" class="msg" style="display:block;margin-bottom:8px"></div>
+    <table><thead><tr><th>Nom</th><th>Extension</th><th>Zone</th><th>Lignes</th><th></th></tr></thead><tbody id="mtab"></tbody></table>
+  </div>
+</section>
+
+<!-- ============================== RÉGLAGES -->
+<section id="reglages">
+  <div class="card" id="cfgAlerte" style="display:none;border-color:var(--mod)">
+    <b>Bienvenue !</b> Indiquez d'abord où est installé le jeu, puis où enregistrer le travail.
+  </div>
+  <div class="card">
+    <h2>Dossier du jeu</h2>
+    <p class="muted" style="margin-top:0">Le dossier <code>FINAL FANTASY XI</code>, ou simplement le dossier d'installation (ex. celui d'Horizon) : il est détecté automatiquement. Le jeu est seulement lu, jamais modifié.</p>
+    <div class="row"><input id="cfgJeu" style="flex:1;min-width:260px" placeholder="ex. C:\HorizonXI"><button class="b2" data-parc="jeu">Parcourir…</button></div>
+    <div id="cfgJeuSt" class="msg" style="display:block;margin:6px 0 0"></div>
+  </div>
+  <div class="card">
+    <h2>Dossier de travail</h2>
+    <p class="muted" style="margin-top:0">Où enregistrer les zones traitées, vos traductions (<code>traductions_perso</code>) et l'overlay à mettre dans Pivot (<code>overlays\traduction_fr</code>). Pour reprendre un travail existant, choisissez son dossier.</p>
+    <div class="row"><input id="cfgSortie" style="flex:1;min-width:260px"><button class="b2" data-parc="sortie">Parcourir…</button></div>
+  </div>
+  <div class="row"><button class="b" id="cfgSave">Enregistrer les réglages</button><span id="cfgMsg" class="msg"></span></div>
+</section>
+
+<!-- ============================== AIDE -->
+<section id="aide">
+  <div class="card">
+    <h2>Installer la traduction dans le jeu</h2>
+    <ol>
+      <li>Traitez les zones voulues (onglet <b>Zones</b>). Si vous avez modifié des lignes, cliquez <b>Générer le DAT</b> dans l'onglet <b>Traduction</b>.</li>
+      <li>Copiez le dossier <code id="aideOverlay">overlays\traduction_fr</code> dans le dossier de Pivot.</li>
+      <li>Dans le launcher, menu Pivot : activez <code>traduction_fr</code> (et désactivez les anciennes versions « test »), puis relancez le jeu.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h2>Modifier une ligne</h2>
+    <ol>
+      <li>Les étiquettes grises sont des codes du jeu : <span class="chip">Joueur</span> nom du joueur, <span class="chip">Objet</span> nom d'un objet (affiché en anglais), <span class="chip">▸</span> attente d'un clic, <span class="chip">Menu</span> début des choix, <span class="chip">#0</span> nombre variable.</li>
+      <li>Dans l'éditeur, cliquez une étiquette de la ligne anglaise pour l'insérer à l'endroit du curseur. Gardez les mêmes étiquettes que l'anglais (le contrôle refuse sinon).</li>
+      <li>Un menu : une option par ligne après <span class="chip">Menu</span>, dans le même ordre que l'anglais.</li>
+      <li>Laisser vide puis enregistrer = revenir à la VF SE (ou à l'anglais).</li>
+    </ol>
+    <p class="muted">Vos traductions sont dans <code>traductions_perso\</code>, rangées par texte anglais : elles survivent aux mises à jour d'Horizon.</p>
+  </div>
+</section>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const api = async (url, body) => {
+  const r = await fetch(url, body ? {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)} : {});
+  const j = await r.json(); if (!r.ok) throw new Error(j.erreur || r.statusText); return j;
+};
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// ---------- tabs
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === b.dataset.tab));
+  if (b.dataset.tab === 'trad' && !$('#tlist').childElementCount) charger();
+});
+
+// ---------- tags -> étiquettes
+const TAG = /<(\$[0-9A-F]+|[0-9A-F]{2}(?::[0-9A-F]{2})*)>/g;
+function lab(t){
+  if (t === '<08>') return 'Joueur';
+  if (t === '<7F:31>') return '▸';
+  if (t === '<0B>') return 'Menu';
+  if (t.startsWith('<01:')) return 'Objet';
+  if (t.startsWith('<0A:')) return '#' + parseInt(t.slice(4,6),16);
+  if (t.startsWith('<0C:')) return 'choix ' + parseInt(t.slice(4,6),16);
+  if (t === '<7F:85>') return '♂/♀';
+  if (t.startsWith('<7F:92:')) return 'pluriel';
+  if (t.startsWith('<7F:34') || t.startsWith('<7F:36')) return 'pause';
+  if (t === '<$855C>') return 'œ';
+  if (t === '<$87B2>' ) return '«'; if (t === '<$87B3>') return '»';
+  if (t.startsWith('<1E:') || t.startsWith('<1F:')) return 'couleur';
+  return t.slice(1,-1);
+}
+function rendre(s){
+  let out = '', last = 0;
+  s.replace(TAG, (m, _g, i) => { out += esc(s.slice(last, i)) + `<span class="chip" title="${esc(m)}" data-t="${esc(m)}">${esc(lab(m))}</span>`; last = i + m.length; });
+  return out + esc(s.slice(last));
+}
+
+// ---------- ZONES
+let zones = [];
+const sansAccent = s => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+function correspond(z, q){
+  if (!q) return true;
+  const h = sansAccent(`${z.zone} ${z.nom} ${z.dat}`).replace(/['\-]/g, ' ');
+  const qn = sansAccent(q).replace(/['\-]/g, ' ');
+  // « sandoria » doit trouver « San d'Oria » : on compare aussi sans espaces ni ponctuation
+  if (h.replace(/[^a-z0-9]/g, '').includes(qn.replace(/[^a-z0-9]/g, ''))) return true;
+  return qn.split(/\s+/).filter(Boolean).every(m => h.includes(m));
+}
+async function chargerZones(){
+  zones = await api('/api/zones');
+  rendreZones();
+  const traitees = zones.filter(z => z.statut !== 'a_faire');
+  const opts = traitees.map(z => `<option value="${z.zone}">${z.zone} — ${esc(z.nom || z.dat)}</option>`).join('');
+  for (const sel of [$('#tzone'), $('#mzone')]){ const cur = sel.value; sel.innerHTML = opts; if (cur) sel.value = cur; }
+  $('#zlist').innerHTML = traitees.map(z => `<option value="${z.zone} — ${esc(z.nom || z.dat)}">`).join('');
+}
+const fdate = t => t ? new Date(t * 1000).toLocaleString('fr-FR', {day:'2-digit', month:'2-digit', year:'2-digit', hour:'2-digit', minute:'2-digit'}).replace(',', '') : '';
+let tri = {cle: 'zone', sens: 1};
+document.querySelectorAll('th.tri').forEach(th => th.onclick = () => {
+  tri = {cle: th.dataset.tri, sens: tri.cle === th.dataset.tri ? -tri.sens : (th.dataset.tri.startsWith('date') ? -1 : 1)};
+  rendreZones();
+});
+function rendreZones(){
+  const seul = $('#seulFaites').checked, q = $('#zq').value.trim();
+  const liste = zones.filter(z => (!seul || z.statut !== 'a_faire') && correspond(z, q));
+  const v = z => z[tri.cle] ?? (tri.cle.startsWith('date') ? 0 : '');
+  liste.sort((a, b) => (v(a) > v(b) ? 1 : v(a) < v(b) ? -1 : a.zone - b.zone) * tri.sens);
+  document.querySelectorAll('th.tri').forEach(th => th.dataset.sens = th.dataset.tri === tri.cle ? (tri.sens > 0 ? '▲' : '▼') : '');
+  $('#ztab').innerHTML = (liste.length ? '' : '<tr><td colspan="12" class="muted">Aucune zone ne correspond.</td></tr>') + liste.map(z => `
+    <tr>
+      <td><input type="checkbox" class="zsel" value="${z.zone}" ${zSel.has(z.zone) ? 'checked' : ''}></td>
+      <td class="num">${z.zone}</td>
+      <td><span class="nom" data-z="${z.zone}" title="Cliquer pour nommer">${esc(z.nom || '—')}</span></td>
+      <td class="muted">${esc(z.dat)}</td>
+      <td><span class="badge st-${z.statut}">${{fait:'fait', a_faire:'à faire', modifie:'à refaire'}[z.statut]}</span></td>
+      <td class="num">${z.total ? `${z.francais} / ${z.total}` : ''}</td>
+      <td class="num">${z.sans_vf ?? ''}</td>
+      <td class="num">${z.refus ?? ''}</td>
+      <td class="num">${z.perso || ''}</td>
+      <td class="date">${fdate(z.date_traitement)}</td>
+      <td class="date ${z.date_dat && z.date_jeu && z.date_dat < z.date_jeu ? 'vieux' : ''}" title="${z.date_dat && z.date_jeu && z.date_dat < z.date_jeu ? 'DAT plus ancien que le fichier du jeu : à régénérer' : ''}">${fdate(z.date_dat)}</td>
+      <td>${z.statut !== 'a_faire' ? `<button class="b2 ouvrir" data-z="${z.zone}">Ouvrir</button>` : ''}</td>
+    </tr>`).join('');
+}
+$('#seulFaites').onchange = rendreZones;
+$('#zq').oninput = rendreZones;
+// zones cochées : gardées en mémoire, même quand une recherche les masque
+const zSel = new Set();
+function majSel(){
+  $('#lotSel').textContent = zSel.size ? `Traiter les zones cochées (${zSel.size})` : 'Traiter les zones cochées';
+  $('#zSelVider').style.display = zSel.size ? '' : 'none';
+}
+$('#ztab').addEventListener('change', e => {
+  if (!e.target.classList.contains('zsel')) return;
+  e.target.checked ? zSel.add(+e.target.value) : zSel.delete(+e.target.value); majSel();
+});
+$('#zSelVider').onclick = () => { zSel.clear(); rendreZones(); majSel(); };
+// choix d'une zone en tapant son nom (onglets Traduction et Missions)
+document.querySelectorAll('.zpick').forEach(inp => {
+  const choisir = () => {
+    const q = inp.value.trim(); if (!q) return;
+    const n = parseInt(q);
+    const z = zones.filter(z => z.statut !== 'a_faire').find(z => z.zone === n) ||
+              zones.filter(z => z.statut !== 'a_faire').find(z => correspond(z, q));
+    const sel = $('#' + inp.dataset.for);
+    if (!z){ inp.setCustomValidity('Zone non traitée ou introuvable'); inp.reportValidity(); return; }
+    inp.setCustomValidity(''); inp.value = '';
+    sel.value = z.zone; sel.onchange && sel.onchange();
+  };
+  inp.onchange = choisir;
+  inp.onkeydown = e => { if (e.key === 'Enter') choisir(); };
+});
+$('#ztab').onclick = async e => {
+  const o = e.target.closest('.ouvrir');
+  if (o){ $('#tzone').value = o.dataset.z; page = 0; $('#tlist').innerHTML = '';
+    document.querySelector('nav button[data-tab=trad]').click(); return; }
+  const n = e.target.closest('.nom');
+  if (n){ const v = prompt('Nom de la zone ' + n.dataset.z + ' :', n.textContent === '—' ? '' : n.textContent);
+    if (v !== null){ await api('/api/nom', {zone:+n.dataset.z, nom:v}); chargerZones(); } }
+};
+async function lot(zonesStr){
+  try { await api('/api/lot/demarrer', {zones: zonesStr, max_heures: parseFloat($('#maxh').value) || 0}); suivre(); }
+  catch(e){ alert(e.message); }
+}
+$('#lotTout').onclick = () => lot('');
+$('#lotSel').onclick = () => {
+  const z = [...zSel].sort((a, b) => a - b).join(',');
+  if (!z) return alert('Cochez au moins une zone.'); lot(z);
+};
+$('#lotStop').onclick = async () => { await api('/api/lot/arreter', {}); suivre(); };
+let timer = null;
+async function suivre(){
+  const s = await api('/api/lot');
+  $('#log').textContent = s.log || '—'; $('#log').scrollTop = 1e9;
+  $('#lotStop').disabled = !s.actif; $('#lotTout').disabled = $('#lotSel').disabled = s.actif;
+  clearTimeout(timer);
+  if (s.actif) timer = setTimeout(suivre, 2500); else chargerZones();
+}
+
+// ---------- TRADUCTION
+let page = 0; const PAR = 40; let total = 0;
+async function charger(){
+  const z = $('#tzone').value; if (!z){ $('#tlist').innerHTML = '<div class="card muted">Aucune zone traitée pour l\'instant : lancez le traitement dans l\'onglet Zones.</div>'; return; }
+  $('#tlist').innerHTML = '<div class="card muted">Chargement… (la première ouverture d\'une zone prend 10 à 20 secondes)</div>';
+  try {
+    const r = await api(`/api/lignes?zone=${z}&filtre=${$('#tfiltre').value}&q=${encodeURIComponent($('#tq').value)}&offset=${page*PAR}&limit=${PAR}&communs=${$('#tmasq').checked ? 'masquer' : 'afficher'}`);
+    total = r.total;
+    pager();
+    $('#tlist').innerHTML = r.lignes.map(carte).join('') || '<div class="card muted">Aucune ligne.</div>';
+  } catch(e){ $('#tlist').innerHTML = `<div class="card msg err">${esc(e.message)}</div>`; }
+}
+function pager(){
+  const n = Math.max(1, Math.ceil(total / PAR));
+  document.querySelectorAll('.pg').forEach(p => p.innerHTML = total ? `
+    <button class="b2" data-pg="${page-1}" ${page===0?'disabled':''}>‹ Précédent</button>
+    <span class="muted">page <input type="number" min="1" max="${n}" value="${page+1}" class="pgin"> / ${n} · ${total} ligne(s)</span>
+    <button class="b2" data-pg="${page+1}" ${page+1>=n?'disabled':''}>Suivant ›</button>` : '');
+}
+document.querySelectorAll('.pg').forEach(p => {
+  p.onclick = e => { const b = e.target.closest('[data-pg]'); if (b && !b.disabled){ page = +b.dataset.pg; charger(); if (p === document.querySelectorAll('.pg')[1]) window.scrollTo(0,0); } };
+  p.onkeydown = e => { if (e.key === 'Enter' && e.target.classList.contains('pgin')) aller(e.target.value); };
+  p.onchange = e => { if (e.target.classList.contains('pgin')) aller(e.target.value); };
+});
+function aller(v){ const n = Math.max(1, Math.ceil(total / PAR)); const x = Math.min(n, Math.max(1, parseInt(v) || 1)) - 1; if (x !== page){ page = x; charger(); } }
+const ORIG = {se:'SE', se_modifiee:'SE modifiée', perso:'Perso', anglais:'Anglais'};
+const RAISON = {sans_vf:'pas de VF officielle', objet:'objets différents', params:'nombres/choix différents', options:'menu différent', menus:'menu différent', invites:'invites différentes', attentes:'pauses différentes', joueur:'nom du joueur différent', confiance:'confiance trop basse'};
+function carte(l){
+  const fr = l.perso || l.se;
+  return `<div class="ligne" data-id="${l.id}">
+    <div class="tete"><b>#${l.id}</b><span class="badge o-${l.origine}">${ORIG[l.origine]}</span>${l.commun ? '<span class="badge" title="Ligne présente dans toutes les zones : la traduction s\'appliquera partout">commune</span>' : ''}${l.technique ? '<span class="badge" style="color:var(--muted)" title="Debug, test ou codes seuls : rien à traduire">technique</span>' : ''}
+      ${l.raison ? `<span>${esc(RAISON[l.raison] || l.raison)}</span>` : ''}<span>confiance : ${esc(l.confiance)}</span>
+      <span class="sp"></span><button class="b2 ctxb">Contexte</button><button class="b2 modb">Modifier</button></div>
+    <div class="cols">
+      <div><div class="lab">Anglais</div><div class="txt">${rendre(l.en)}</div></div>
+      <div><div class="lab">${l.perso ? 'Votre version' : 'Français'}</div><div class="txt">${fr ? rendre(fr) : '<span class="muted">—</span>'}</div>
+        ${l.perso && l.se ? `<div class="lab" style="margin-top:6px">SE d'origine</div><div class="txt muted">${rendre(l.se)}</div>` : ''}
+        ${!l.se && l.se_brut ? `<div class="lab" style="margin-top:6px">VF SE (non utilisable telle quelle)</div><div class="txt muted">${rendre(l.se_brut)}</div>` : ''}
+      </div>
+    </div>
+    <div class="slot"></div>
+  </div>`;
+}
+$('#tlist').onclick = async e => {
+  const card = e.target.closest('.ligne'); if (!card) return;
+  const id = +card.dataset.id, z = +$('#tzone').value, slot = card.querySelector('.slot');
+  if (e.target.closest('.ctxb')){
+    if (slot.querySelector('.ctx')){ slot.innerHTML=''; return; }
+    const c = await api(`/api/contexte?zone=${z}&id=${id}`);
+    slot.innerHTML = '<div class="ctx">' + c.map(x => `<div class="${x.id===id?'cur':''}">#${x.id} — ${rendre(x.perso || x.se || x.en)}</div>`).join('') + '</div>';
+  }
+  if (e.target.closest('.modb')){
+    if (slot.querySelector('.edit')){ slot.innerHTML=''; return; }
+    const l = await api(`/api/ligne?zone=${z}&id=${id}`);
+    slot.innerHTML = `<div class="edit">
+      <div class="lab">Étiquettes de la ligne anglaise (cliquer pour insérer)</div>
+      <div class="txt ins" style="margin-bottom:6px">${(l.en.match(TAG)||[]).filter((t,i,a)=>a.indexOf(t)===i).map(t=>`<span class="chip" data-t="${esc(t)}" title="${esc(t)}">${esc(lab(t))}</span>`).join(' ') || '<span class="muted">aucune</span>'}</div>
+      <textarea>${esc(l.perso || l.se || l.en)}</textarea>
+      <div class="row" style="margin-top:6px"><button class="b save">Enregistrer</button><button class="b2 reset">Revenir à la VF SE</button><span class="msg"></span></div>
+    </div>`;
+  }
+  const chip = e.target.closest('.ins .chip');
+  if (chip){ const ta = slot.querySelector('textarea'); const p = ta.selectionStart;
+    ta.value = ta.value.slice(0,p) + chip.dataset.t + ta.value.slice(ta.selectionEnd); ta.focus(); ta.selectionStart = ta.selectionEnd = p + chip.dataset.t.length; }
+  const save = e.target.closest('.save'), reset = e.target.closest('.reset');
+  if (save || reset){
+    const msg = slot.querySelector('.msg');
+    const texte = reset ? '' : slot.querySelector('textarea').value;
+    const r = await api('/api/ligne', {zone:z, id, texte});
+    if (r.ok){
+      const nl = await api(`/api/ligne?zone=${z}&id=${id}`);
+      const tmp = document.createElement('div'); tmp.innerHTML = carte(nl); const nc = tmp.firstElementChild; card.replaceWith(nc);
+      const m2 = document.createElement('div'); m2.className = 'msg ok';
+      m2.textContent = r.commun ? 'Enregistré pour toutes les zones (ligne commune). Pensez à « Générer le DAT ».' : 'Enregistré. Pensez à « Générer le DAT ».';
+      nc.querySelector('.slot').appendChild(m2); chargerZones(); }
+    else { msg.className = 'msg err'; msg.textContent = r.erreur; }
+  }
+};
+$('#tgo').onclick = () => { page = 0; charger(); };
+$('#tq').onkeydown = e => { if (e.key === 'Enter'){ page = 0; charger(); } };
+$('#tfiltre').onchange = $('#tzone').onchange = $('#tmasq').onchange = () => { page = 0; charger(); };
+$('#tgen').onclick = async () => {
+  const m = $('#gmsg'); m.className = 'msg'; m.textContent = 'Génération…';
+  const r = await api('/api/generer', {zone:+$('#tzone').value});
+  if (r.ok && r.fichier){ m.className = 'msg ok'; m.textContent = 'DAT écrit : ' + r.fichier; chargerZones(); }
+  else if (r.ok){ m.className = 'msg err'; m.textContent = 'Aucun DAT écrit : ' + (r.message || 'rien à traduire dans cette zone.') + ' Pour tout traduire, changez le mode dans l\'onglet Missions.'; chargerZones(); }
+  else { m.className = 'msg err'; m.textContent = r.erreur; }
+};
+
+// ---------- MISSIONS
+const M = {zone:null, a:0, b:0, deb:null, fin:null, cible:null, id:null};
+async function chargerMissions(){
+  const r = await api('/api/missions');
+  $('#modeZ').textContent = r.mode === 'missions' ? 'missions seulement' : 'tout traduire';
+  document.querySelectorAll('input[name=mode]').forEach(x => x.checked = x.value === r.mode);
+  $('#mModeMsg').className = 'msg muted';
+  $('#mModeMsg').textContent = r.mode === 'missions' ? 'Seules les lignes des missions marquées seront traduites.' : 'Toutes les lignes ayant une VF seront traduites.';
+  if (!$('#mext').options.length) $('#mext').innerHTML = r.extensions.map(e => `<option>${esc(e)}</option>`).join('');
+  $('#mtab').innerHTML = r.missions.map(m => `<tr>
+    <td><b>${esc(m.nom)}</b></td><td>${esc(m.extension || '')}</td><td>${m.zone} ${esc(m.zone_nom || '')}</td>
+    <td>${m.plage ? `${m.plage[0]} → ${m.plage[1]} <span class="muted">(${m.lignes})</span>` : '<span class="msg err">bornes introuvables</span>'}</td>
+    <td style="text-align:right"><button class="b2 mvoir" data-id="${m.id}">Voir / modifier</button> <button class="b2 msup" data-id="${m.id}">Supprimer</button></td></tr>`).join('')
+    || '<tr><td colspan="5" class="muted">Aucune mission marquée.</td></tr>';
+  M.liste = r.missions;
+  if (!$('#mSauvMsg').dataset.fixe){ $('#mSauvMsg').className = 'msg muted';
+    $('#mSauvMsg').textContent = `Sauvegarde automatique à chaque modification (30 dernières) : ${r.sauvegardes}`; }
+}
+$('#mExp').onclick = async () => {
+  const d = await api('/api/missions/export');
+  const blob = new Blob([JSON.stringify(d, null, 1)], {type: 'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = `missions_ffxi_${d.date.replace(/[: ]/g, '-')}.json`; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  const m = $('#mSauvMsg'); m.dataset.fixe = 1; m.className = 'msg ok';
+  m.textContent = `${d.missions.length} mission(s) exportée(s) : le fichier est dans vos Téléchargements.`;
+};
+$('#mImp').onclick = () => $('#mFich').click();
+$('#mFich').onchange = async () => {
+  const f = $('#mFich').files[0]; $('#mFich').value = ''; if (!f) return;
+  const m = $('#mSauvMsg'); m.dataset.fixe = 1;
+  try {
+    const d = JSON.parse(await f.text());
+    const r = await api('/api/missions/importer', {missions: Array.isArray(d) ? d : d.missions});
+    if (!r.ok) throw new Error(r.erreur);
+    m.className = 'msg ok';
+    m.textContent = `Import : ${r.ajoutees} ajoutée(s), ${r.deja} déjà présente(s)` + (r.invalides ? `, ${r.invalides} ignorée(s) (incomplètes)` : '') + '.';
+    chargerMissions();
+  } catch(e){ m.className = 'msg err'; m.textContent = 'Import impossible : ' + (e instanceof SyntaxError ? 'ce fichier n\'est pas un JSON valide.' : e.message); }
+};
+document.querySelectorAll('input[name=mode]').forEach(x => x.onchange = async () => {
+  await api('/api/mode', {mode: x.value}); chargerMissions();
+  $('#mModeMsg').className = 'msg'; $('#mModeMsg').textContent += ' Cliquez « Appliquer à toutes les zones » pour mettre à jour les DAT.';
+});
+async function genererTout(m, btn){
+  m.className = 'msg'; m.textContent = 'Génération des DAT… (les zones déjà à jour sont sautées)'; btn.disabled = true;
+  try { const r = await api('/api/generer_toutes', {});
+    if (!r.ok) throw new Error(r.erreur);
+    m.className = r.erreurs ? 'msg err' : 'msg ok';
+    m.textContent = r.reecrits
+      ? `Terminé : ${r.reecrits} DAT réécrit(s), ${r.inchanges} déjà à jour` + (r.erreurs ? `, ${r.erreurs} erreur(s)` : '') + ` (${r.avec_dat} DAT au total). Recopiez overlays\\traduction_fr dans Pivot.`
+      : `Rien à faire : les ${r.inchanges} zone(s) sont déjà à jour.` + (r.erreurs ? ` ${r.erreurs} erreur(s).` : '');
+    chargerZones(); }
+  catch(e){ m.className = 'msg err'; m.textContent = e.message; }
+  finally { btn.disabled = false; }
+}
+$('#mAppl').onclick = () => genererTout($('#mModeMsg'), $('#mAppl'));
+$('#genTout').onclick = () => genererTout($('#genMsg'), $('#genTout'));
+async function afficherMode(){ try { const r = await api('/api/missions'); $('#modeZ').textContent = r.mode === 'missions' ? 'missions seulement' : 'tout traduire'; } catch(e){} }
+async function chercherM(){
+  const z = $('#mzone').value, q = $('#mq').value.trim(); if (!z || !q) return;
+  $('#mres').innerHTML = '<div class="muted">Recherche…</div>';
+  try { const r = await api(`/api/floue?zone=${z}&q=${encodeURIComponent(q)}`);
+    $('#mres').innerHTML = r.map(l => `<div class="res" data-id="${l.id}"><span class="badge">${l.score}%</span><span class="muted">#${l.id}</span>
+      <span>${rendre(l.en)}<br><span class="muted">${rendre(l.perso || l.se || l.se_brut || '')}</span></span></div>`).join('') || '<div class="muted">Rien de proche trouvé.</div>'; }
+  catch(e){ $('#mres').innerHTML = `<div class="msg err">${esc(e.message)}</div>`; }
+}
+$('#mgo').onclick = chercherM;
+$('#mq').onkeydown = e => { if (e.key === 'Enter') chercherM(); };
+$('#mres').onclick = e => {
+  const r = e.target.closest('.res'); if (!r) return;
+  const zone = +$('#mzone').value;
+  // même zone : on garde les bornes déjà marquées (ex. début trouvé par une 1re recherche, fin par une 2e)
+  if (M.zone === zone && $('#mnav').style.display === 'block') ouvrirNav(zone, +r.dataset.id, M.deb, M.fin, M.id, $('#mnom').value, $('#mext').value);
+  else ouvrirNav(zone, +r.dataset.id);
+};
+async function ouvrirNav(zone, cible, deb = null, fin = null, id = null, nom = '', ext = null){
+  Object.assign(M, {zone, cible, deb, fin, id});
+  const bornes = [cible, deb, fin].filter(x => x !== null);
+  M.a = Math.max(0, Math.min(...bornes) - 15); M.b = Math.max(...bornes) + 15;
+  if (M.b - M.a > 400){ M.a = Math.max(0, cible - 15); M.b = cible + 15; }  // bornes très éloignées : on centre sur la ligne cherchée
+  $('#mnom').value = nom; if (ext) $('#mext').value = ext;
+  $('#mmsg').textContent = '';
+  $('#mnav').style.display = 'block'; await rendreNav();
+  document.querySelector('.ml.cible')?.scrollIntoView({block:'center'});
+}
+async function rendreNav(){
+  const rows = await api(`/api/contexte?zone=${M.zone}&id=${M.a}&avant=0&apres=${M.b - M.a}`);
+  M.b = M.a + rows.length - 1;
+  $('#mdeb').textContent = M.deb ?? '—'; $('#mfin').textContent = M.fin ?? '—';
+  $('#mlignes').innerHTML = rows.map(l => {
+    const dedans = M.deb !== null && M.fin !== null && l.id >= M.deb && l.id <= M.fin;
+    return `<div class="ml ${dedans ? 'in' : ''} ${l.id === M.cible ? 'cible' : ''}" data-id="${l.id}">
+      <span class="id">#${l.id}${l.id === M.deb ? '<br><b>début</b>' : ''}${l.id === M.fin ? '<br><b>fin</b>' : ''}</span>
+      <span>${rendre(l.en)}</span><span class="fr muted">${rendre(l.perso || l.se || '')}</span>
+      <span class="act"><button class="b2 mdb">Début</button> <button class="b2 mfn">Fin</button></span></div>`; }).join('');
+}
+$('#mlignes').onclick = e => {
+  const row = e.target.closest('.ml'); if (!row) return; const id = +row.dataset.id;
+  // une borne placée « à l'envers » inverse les deux au lieu d'en effacer une
+  if (e.target.closest('.mdb')){ M.deb = id; if (M.fin !== null && M.fin < id) [M.deb, M.fin] = [M.fin, id]; $('#mmsg').textContent = ''; rendreNav(); }
+  if (e.target.closest('.mfn')){ M.fin = id; if (M.deb !== null && M.deb > id) [M.deb, M.fin] = [id, M.deb]; $('#mmsg').textContent = ''; rendreNav(); }
+};
+$('#mup').onclick = () => { M.a = Math.max(0, M.a - 20); rendreNav(); };
+$('#mdown').onclick = () => { M.b += 20; rendreNav(); };
+$('#msave').onclick = async () => {
+  const m = $('#mmsg');
+  if (M.deb === null || M.fin === null){ m.className = 'msg err';
+    m.textContent = M.deb === null && M.fin === null ? 'Marquez la première ligne (Début) et la dernière (Fin).'
+      : M.deb === null ? `Fin marquée (#${M.fin}) : il manque le Début.` : `Début marqué (#${M.deb}) : il manque la Fin.`; return; }
+  if (!$('#mnom').value.trim()){ m.className = 'msg err'; m.textContent = 'Donnez un nom à la mission.'; return; }
+  const r = await api('/api/missions', {zone:M.zone, debut:M.deb, fin:M.fin, nom:$('#mnom').value, extension:$('#mext').value, id:M.id});
+  m.className = 'msg ok'; m.textContent = `Mission « ${r.mission.nom} » enregistrée (#${M.deb} → #${M.fin}). Pour en délimiter une autre, faites une nouvelle recherche.`;
+  // la prochaine délimitation repart de zéro (sinon elle modifierait celle-ci)
+  Object.assign(M, {id:null, deb:null, fin:null}); $('#mnav').style.display = 'none'; $('#mnom').value = '';
+  chargerMissions();
+};
+$('#mtab').onclick = async e => {
+  const v = e.target.closest('.mvoir'), s = e.target.closest('.msup');
+  if (v){ const m = M.liste.find(x => x.id === v.dataset.id); if (!m.plage) return alert('Bornes introuvables dans le DAT actuel.');
+    $('#mzone').value = m.zone; ouvrirNav(m.zone, m.plage[0], m.plage[0], m.plage[1], m.id, m.nom, m.extension); window.scrollTo(0, $('#mnav').offsetTop - 80); }
+  if (s && confirm('Supprimer cette mission ? (les traductions ne sont pas touchées)')){ await api('/api/missions/supprimer', {id: s.dataset.id}); chargerMissions(); }
+};
+document.querySelector('nav button[data-tab=missions]').addEventListener('click', chargerMissions);
+
+// ---------- RÉGLAGES
+const onglet = t => document.querySelector(`nav button[data-tab=${t}]`).click();
+function afficherCfg(c){
+  $('#cfgJeu').value = c.jeu || ''; $('#cfgSortie').value = c.sortie || '';
+  const s = $('#cfgJeuSt');
+  s.className = 'msg ' + (c.jeu_ok ? 'ok' : 'err');
+  s.textContent = c.jeu_ok ? '✓ Dossier du jeu reconnu.' : (c.jeu ? '✗ Dossier du jeu introuvable.' : 'Pas encore réglé.');
+  $('#aideOverlay').textContent = (c.sortie || '') + '\\overlays\\traduction_fr';
+  $('#histo').textContent = (c.sortie || '') + '\\historique.csv';
+}
+document.querySelectorAll('[data-parc]').forEach(b => b.onclick = async () => {
+  b.disabled = true; $('#cfgMsg').className = 'msg'; $('#cfgMsg').textContent = 'Une fenêtre de choix de dossier s\'est ouverte (elle peut être derrière le navigateur)…';
+  try { const r = await api('/api/parcourir', {quoi: b.dataset.parc});
+    if (r.chemin) $(b.dataset.parc === 'jeu' ? '#cfgJeu' : '#cfgSortie').value = r.chemin;
+    $('#cfgMsg').textContent = ''; }
+  finally { b.disabled = false; }
+});
+$('#cfgSave').onclick = async () => {
+  const m = $('#cfgMsg');
+  const r = await api('/api/config', {jeu: $('#cfgJeu').value, sortie: $('#cfgSortie').value});
+  afficherCfg(r);
+  if (r.erreur){ m.className = 'msg err'; m.textContent = r.erreur; return; }
+  m.className = 'msg ok'; m.textContent = 'Enregistré.';
+  $('#cfgAlerte').style.display = 'none'; $('#tlist').innerHTML = '';
+  await chargerZones(); suivre();
+};
+
+(async () => {
+  const c = await api('/api/config'); afficherCfg(c);
+  if (!c.jeu_ok){ $('#cfgAlerte').style.display = 'block'; onglet('reglages'); return; }
+  await chargerZones(); suivre(); afficherMode();
+})();
+</script>
+</body>
+</html>

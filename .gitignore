@@ -1,0 +1,11 @@
+# Fichiers personnels de l'outil (à ne pas publier)
+config.json
+zones/
+traductions_perso/
+sauvegardes/
+missions.json
+zones_noms.json
+historique.csv
+overlays/
+*.tmp
+__pycache__/

@@ -1,2 +1,8 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Fichiers du jeu : binaires, à ne JAMAIS convertir (fins de ligne) sous peine de les corrompre
+*.DAT binary
+*.dat binary
+*.jpg binary
+*.png binary
