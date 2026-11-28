@@ -3,9 +3,9 @@ config.json
 zones/
 traductions_perso/
 sauvegardes/
-missions.json
+#missions.json
 zones_noms.json
-historique.csv
+#historique.csv
 overlays/
 *.tmp
 __pycache__/
