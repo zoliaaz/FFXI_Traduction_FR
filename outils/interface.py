@@ -361,6 +361,11 @@ def textes_en(n):
     return _textes[n][1]
 
 
+def _cle_nat(s):
+    """Tri « naturel » : ZM2 avant ZM10 (les nombres sont comparés comme des nombres)."""
+    return [int(t) if t.isdigit() else t.lower() for t in re.split(r"(\d+)", s or "")]
+
+
 def missions_liste():
     out = []
     noms = noms_zones()
@@ -368,7 +373,7 @@ def missions_liste():
         r = missions.resoudre(m, textes_en(int(m["zone"])))
         out.append(dict(m, zone_nom=noms.get(str(m["zone"]), ""), plage=list(r) if r else None,
                         lignes=(r[1] - r[0] + 1) if r else 0))
-    out.sort(key=lambda m: (m.get("extension", ""), m["nom"]))
+    out.sort(key=lambda m: (m.get("extension", ""), _cle_nat(m["nom"])))
     return out
 
 
