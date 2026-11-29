@@ -2,7 +2,9 @@
 
 # Final Fantasy XI en français (Horizon XI)
 
-⚠En cours de traduction, principalement pour les missions qu'il faut délimiter à la main. C'est un travail volontaire soyez patients.
+La traduction complète est faite, à la date du 29/11/2026.
+
+⚠Pour l'option que les missions, c'est en cours de réalisation, cela demande un peu de temps car il faut délimiter à la main les emplacements de texte. Je me base sur les cinématique française sur youtube. C'est un travail volontaire soyez patients.
 
 Remet en jeu la **traduction française officielle** des dialogues de Final Fantasy XI. Square Enix a arrêté la version française, mais les textes sont toujours présents dans le client.
 
@@ -33,7 +35,7 @@ Chacun contient un dossier **`traduction_fr`** : c'est lui qui sert d'overlay. L
 
 1. **Copiez ce dossier `traduction_fr` entier** dans le dossier des overlays de Pivot :
 
-		 HorizonXI\Game\polplugins\DATs\traduction_fr\L'arborescence doit être conservée. Par exemple :`...\DATs\traduction_fr\ROM2\18\57.DAT` (Norg).Un `57.DAT` posé seul à la racine ne serait pas pris en compte.**Pour changer de version**, remplacez simplement ce dossier par celui de l'autre version.
+		HorizonXI\Game\polplugins\DATs\traduction_fr\L'arborescence doit être conservée. Par exemple :`...\DATs\traduction_fr\ROM2\18\57.DAT` (Norg).Un `57.DAT` posé seul à la racine ne serait pas pris en compte.**Pour changer de version**, remplacez simplement ce dossier par celui de l'autre version.
 2. **Activez l'overlay:**  
   Dans le **launcher Horizon:** **Settings > Pivot** : cochez `traduction_fr`.
 
@@ -159,19 +161,18 @@ L'outil fonctionne avec **tout client FFXI qui contient encore les fichiers de d
 ## Structure du dépôt
 
 ```
-Traduction des zones complètes/        
-  traduction_fr/          DAT traduits, toutes les zones (à copier dans Pivot)        
-Traduction que des missions/        
-  traduction_fr/          DAT traduits, missions seulement (à copier dans Pivot)        
-Lancer_Traduction.bat     lance l'outil        
-outils/                   l'outil (Python, bibliothèque standard uniquement)        
+Traduction des zones complètes/          
+  traduction_fr/          DAT traduits, toutes les zones (à copier dans Pivot)          
+Traduction que des missions/          
+  traduction_fr/          DAT traduits, missions seulement (à copier dans Pivot)          
+Lancer_Traduction.bat     lance l'outil          
+outils/                   l'outil (Python, bibliothèque standard uniquement)          
 captures/                 images de ce README
 ```
 
 Le dossier de travail de l'outil (zones traitées, traductions perso, missions, sauvegardes) se trouve là où vous l'avez choisi dans les Réglages.
 
 ## Traduction des missions en cours:
-
 
 
 | Mission   | Traduit |
@@ -183,7 +184,6 @@ Le dossier de travail de l'outil (zones traitées, traductions perso, missions, 
 | CoP       |    |
 | Whitegate |    |
 
-  
 
 ---
 
