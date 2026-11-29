@@ -2,13 +2,11 @@
 
 # Final Fantasy XI in French (Horizon XI)
 
-
 ⚠️ Translation in progress, mainly for missions that need to be manually mapped out. This is volunteer work, please be patient.
-
 
 This project brings back Final Fantasy XI's **official French translation** of the dialogue. Square Enix discontinued the French version, but the French text is still present in the game client.
 
-- Ready-to-use DATs, in two versions:- **`Traduction des zones complètes/`** ("full zones"): every line that has an official French translation;
+- Ready-to-use DATs, in two versions:- **`Traduction des zones complètes/`** ("full zones"): every line that has an official French translation (no menu or items);
 - **`Traduction que des missions/`** ("missions only"): only mission scenes, everything else stays in English.
 - The **Traduction FFXI** tool rebuilds them, lets you fill in missing lines and lets you edit translations.
 
@@ -33,26 +31,29 @@ The translated DATs **do not replace any game file**. They are loaded by **XIPiv
 | `Traduction des zones complètes` | every zone: NPCs, quests, missions…                             |
 | `Traduction que des missions`     | only the mission scenes marked so far; everything else in English |
 
+```
+Each one contains a **`traduction_fr`** folder: that is the overlay. Both versions deliberately use the same name, so only one can be installed at a time.
+```
 
-	Each one contains a **`traduction_fr`** folder: that is the overlay. Both versions deliberately use the same name, so only one can be installed at a time.
-3. **Copy that whole `traduction_fr` folder** into Pivot's overlay folder:
+1. **Copy that whole `traduction_fr` folder** into Pivot's overlay folder:
 
-		HorizonXI\Game\polplugins\DATs\traduction_fr\Keep the folder structure as it is, for example `...\DATs\traduction_fr\ROM2\18\57.DAT` (Norg). A `57.DAT` placed directly in the root would be ignored.**To switch versions**, just replace this folder with the other version's.
-4. **Enable the overlay** in the **Horizon launcher**, **Pivot** menu: tick `traduction_fr`.*Without the launcher:* add a line to `HorizonXI\Game\config\pivot\pivot.ini`, in the `[overlays]` section, continuing the existing numbering:
+		 HorizonXI\Game\polplugins\DATs\traduction_fr\Keep the folder structure as it is, for example `...\DATs\traduction_fr\ROM2\18\57.DAT` (Norg). A `57.DAT` placed directly in the root would be ignored.**To switch versions**, just replace this folder with the other version's.
+2. **Enable the overlay** in the **Horizon launcher**, **Pivot** menu: tick `traduction_fr`.*Without the launcher:* add a line to `HorizonXI\Game\config\pivot\pivot.ini`, in the `[overlays]` section, continuing the existing numbering:
 
-		[overlays]  
-0=horizonoverrides  
-1=xiview  
-2=ffxi-map-dats  
-3=traduction_fr
+		[overlays]    
+  0=horizonoverrides  
+  1=xiview  
+  2=ffxi-map-dats  
+  3=traduction_fr 
+
+
 5. **Restart the game.** Zoning is not enough: log out and start the game again.
-
 
 **To go back to English**, untick `traduction_fr` in the Pivot menu and restart the game.
 
->
+> 
 > ⚠️ **After a Horizon update**, disable the translation until the DATs have been rebuilt for the new version. Pivot replaces the whole file, so a DAT made for an older version can show the wrong lines. This repository will be updated, or you can rebuild the DATs yourself with the tool (section 3).
->
+> 
 
 ---
 
@@ -61,7 +62,7 @@ The translated DATs **do not replace any game file**. They are loaded by **XIPiv
 **Translated** (most of the text you read while playing):
 
 - **NPC dialogue**, **cutscenes** (missions, quests) and zone-specific messages;
-- for **zones 0 to 255**: starting nations, Zilart, Promathia, Aht Urhgan (ToAU), Wings of the Goddess…;
+- for **zones 0 to 255**: starting nations, Zilart, Promathia, Aht Urhgan (ToAU), Wings of the Goddess;
 - depending on the zone, **90 to 97% of the lines** are in French. This is Square Enix's official text, as it was when the French version stopped.
 
 **Not translated** (stays in English):
@@ -156,12 +157,12 @@ The tool works with **any FFXI client that still contains the French dialogue fi
 ## Repository layout
 
 ```
-Traduction des zones complètes/  
-  traduction_fr/          translated DATs, all zones (copy into Pivot)  
-Traduction que des missions/  
-  traduction_fr/          translated DATs, missions only (copy into Pivot)  
-Lancer_Traduction.bat     starts the tool  
-outils/                   the tool (Python, standard library only)  
+Traduction des zones complètes/    
+traduction_fr/          translated DATs, all zones (copy into Pivot)    
+Traduction que des missions/    
+traduction_fr/          translated DATs, missions only (copy into Pivot)    
+Lancer_Traduction.bat     starts the tool    
+outils/                   the tool (Python, standard library only)    
 captures/                 images used in this README
 ```
 
