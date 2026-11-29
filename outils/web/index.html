@@ -97,6 +97,7 @@ td.date.vieux{color:var(--mod);font-weight:600}
       <button class="b" id="lotTout">Traiter toutes les zones</button>
       <button class="b2" id="lotSel">Traiter les zones cochées</button>
       <button class="b2" id="zSelVider" style="display:none" title="Décocher toutes les zones">✕ Décocher</button>
+      <label class="muted" title="Plusieurs zones traitées en même temps : plus rapide, mais chaque zone peut demander plusieurs centaines de Mo de mémoire (parfois plus d'1 Go pour les plus grosses). Commencez par 2.">En parallèle <select id="proc"><option>1</option><option>2</option><option>3</option><option>4</option><option>6</option><option>8</option></select></label>
       <label class="muted">Arrêt après <input id="maxh" type="number" min="0" step="0.5" style="width:70px" placeholder="—"> h</label>
       <span class="sep"></span>
       <button class="b2" id="lotStop" disabled>Arrêter</button>
@@ -477,7 +478,7 @@ $('#ztab').onclick = async e => {
     if (v !== null){ await api('/api/nom', {zone:+n.dataset.z, nom:v}); chargerZones(); } }
 };
 async function lot(zonesStr){
-  try { await api('/api/lot/demarrer', {zones: zonesStr, max_heures: parseFloat($('#maxh').value) || 0}); suivre(); }
+  try { await api('/api/lot/demarrer', {zones: zonesStr, max_heures: parseFloat($('#maxh').value) || 0, processus: +$('#proc').value || 1}); suivre(); }
   catch(e){ alert(e.message); }
 }
 $('#lotTout').onclick = () => lot('');

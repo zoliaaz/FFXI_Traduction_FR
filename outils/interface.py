@@ -8,6 +8,7 @@ import difflib
 import json
 import os
 import re
+import signal
 import subprocess
 import unicodedata
 import sys
@@ -477,7 +478,7 @@ def generer_toutes():
 _lot = {"proc": None, "debut": None}
 
 
-def lot_demarrer(zones, max_heures):
+def lot_demarrer(zones, max_heures, processus=1):
     with LOCK:
         if _lot["proc"] and _lot["proc"].poll() is None:
             return {"ok": False, "erreur": "un traitement est déjà en cours"}
@@ -487,19 +488,36 @@ def lot_demarrer(zones, max_heures):
             cmd += ["--zones", zones]
         if max_heures:
             cmd += ["--max-heures", str(max_heures)]
+        processus = max(1, min(16, int(processus or 1)))
+        if processus > 1:
+            cmd += ["--processus", str(processus)]
         log = open(LOG_P(), "w", encoding="utf-8")
         flags = subprocess.CREATE_NEW_PROCESS_GROUP if os.name == "nt" else 0
         _lot["proc"] = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, cwd=ROOT(),
-                                        creationflags=flags, env=dict(os.environ, PYTHONIOENCODING="utf-8"))
+                                        creationflags=flags, start_new_session=(os.name != "nt"),
+                                        env=dict(os.environ, PYTHONIOENCODING="utf-8"))
         _lot["debut"] = time.time()
         return {"ok": True}
+
+
+def _tuer_arbre(p):
+    """Arrête le traitement ET ses processus de travail (zones en parallèle)."""
+    try:
+        if os.name == "nt":
+            subprocess.run(["taskkill", "/F", "/T", "/PID", str(p.pid)], capture_output=True)
+        else:
+            os.killpg(p.pid, signal.SIGKILL)
+    except Exception:  # noqa: BLE001
+        pass
+    if p.poll() is None:
+        p.kill()
 
 
 def lot_arreter():
     with LOCK:
         p = _lot["proc"]
         if p and p.poll() is None:
-            p.kill()  # sans risque : les zones finies sont gardées, la zone en cours sera refaite
+            _tuer_arbre(p)  # sans risque : les zones finies sont gardées, les zones en cours seront refaites
             p.wait()
             with open(LOG_P(), "a", encoding="utf-8") as h:
                 h.write("\nArrêté depuis l'interface. Les zones terminées sont gardées.\n")
@@ -593,7 +611,7 @@ class H(BaseHTTPRequestHandler):
             elif u.path == "/api/generer":
                 self._json(generer(int(d["zone"])))
             elif u.path == "/api/lot/demarrer":
-                self._json(lot_demarrer(d.get("zones", ""), d.get("max_heures", 0)))
+                self._json(lot_demarrer(d.get("zones", ""), d.get("max_heures", 0), d.get("processus", 1)))
             elif u.path == "/api/lot/arreter":
                 self._json(lot_arreter())
             elif u.path == "/api/config":

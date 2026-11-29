@@ -163,6 +163,47 @@ def build(en_p, fr_p, al_p, dat_out, rep_p, root=None):
     return stats
 
 
+def deja_a_jour(z, en, fr, forcer):
+    """Vrai si la zone a déjà été traitée avec les DAT actuels (elle est alors sautée)."""
+    etat_p = os.path.join(ROOT, "zones", f"{z:03d}", "etat.json")
+    if forcer or not os.path.exists(etat_p):
+        return False
+    try:
+        old = json.load(open(etat_p, encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    return old.get("en") == signature(en) and old.get("fr") == signature(fr) and bool(old.get("fini"))
+
+
+def traiter_zone(z, en, fr, forcer=False):
+    """Traitement complet d'une zone : alignement, DAT, etat.json. Appelé dans le processus
+    principal (1 processus) ou dans un processus de travail. Renvoie un résumé."""
+    zdir = os.path.join(ROOT, "zones", f"{z:03d}")
+    etat_p = os.path.join(zdir, "etat.json")
+    sig = {"en": signature(en), "fr": signature(fr)}
+    refaite = os.path.exists(etat_p)  # déjà traitée auparavant : refaite car le DAT du jeu a changé
+    os.makedirs(zdir, exist_ok=True)
+    t = time.time()
+    al_p = os.path.join(zdir, "alignement.csv")
+    nen, nfr, st_al = write_alignment(en, fr, al_p)
+    dat_out = os.path.join(ROOT, "overlays", "traduction_fr", sig["en"]["chemin"])
+    st_ov = build(en, fr, al_p, dat_out, os.path.join(zdir, "refus.csv"))
+    etat = dict(sig, zone=z, entrees_en=nen, entrees_fr=nfr, alignement=st_al, overlay=st_ov,
+                duree_s=round(time.time() - t), fini=True, empreinte_dat=empreinte(en, fr, al_p))
+    tmp = etat_p + ".tmp"
+    json.dump(etat, open(tmp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    os.replace(tmp, etat_p)
+    return {"zone": z, "chemin": sig["en"]["chemin"], "nen": nen, "francais": st_ov.get("francais", 0),
+            "perso": st_ov.get("perso", 0), "duree": time.time() - t, "refaite": refaite}
+
+
+def _compte_rendu(r, forcer):
+    journal(ROOT, "traitement", r["zone"], "",
+            f"{r['francais'] + r['perso']} lignes FR / {r['nen']}"
+            + (" (forcé)" if forcer else " (refaite : DAT du jeu modifié)" if r["refaite"] else ""))
+    print(f"    zone {r['zone']} ok en {r['duree'] / 60:.1f} min : {r['francais']} lignes FR / {r['nen']}", flush=True)
+
+
 def main():
     # -I ignore PYTHONIOENCODING : on force l'UTF-8 ici (journal de l'interface lisible)
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -170,7 +211,11 @@ def main():
     ap.add_argument("--zones", default="0-255")
     ap.add_argument("--max-heures", type=float, default=0)
     ap.add_argument("--forcer", action="store_true", help="refaire même les zones déjà faites")
+    ap.add_argument("--processus", type=int, default=1,
+                    help="nombre de zones traitées en même temps (1 = comme avant ; chaque zone peut "
+                         "demander plusieurs centaines de Mo de mémoire)")
     a = ap.parse_args()
+    n_proc = max(1, a.processus)
 
     if not config.est_dossier_ffxi(FFXI):
         print("Dossier du jeu non réglé ou introuvable : ouvrez l'onglet Réglages de l'interface.")
@@ -183,47 +228,69 @@ def main():
         fr = (resolve(FFXI, FR_BASE + z, tables) or [None])[-1]
         if is_dialog(en) and is_dialog(fr):
             todo.append((z, en, fr))
+    a_faire = [t for t in todo if not deja_a_jour(t[0], t[1], t[2], a.forcer)]
+    skipped = len(todo) - len(a_faire)
     t0 = time.time()
-    done = skipped = 0
-    durees = []
-    print(f"{len(todo)} zones avec dialogue EN + FR. Ctrl+C pour interrompre (reprise automatique).")
-    for n, (z, en, fr) in enumerate(todo, 1):
-        zdir = os.path.join(ROOT, "zones", f"{z:03d}")
-        etat_p = os.path.join(zdir, "etat.json")
-        sig = {"en": signature(en), "fr": signature(fr)}
-        if not a.forcer and os.path.exists(etat_p):
-            try:
-                old = json.load(open(etat_p, encoding="utf-8"))
-                if old.get("en") == sig["en"] and old.get("fr") == sig["fr"] and old.get("fini"):
-                    skipped += 1
-                    continue
-            except (OSError, ValueError):
-                pass
-        if a.max_heures and time.time() - t0 > a.max_heures * 3600:
-            print(f"Temps maximum atteint : arrêt propre. Relancez la même commande pour continuer.")
-            break
-        refaite = os.path.exists(etat_p)  # déjà traitée auparavant : refaite car le DAT du jeu a changé
-        os.makedirs(zdir, exist_ok=True)
-        t = time.time()
-        reste = len(todo) - n - skipped + 1
-        eta = f", reste ~{(sum(durees) / len(durees)) * reste / 60:.0f} min" if durees else ""
-        print(f"[{n}/{len(todo)}] zone {z} ({sig['en']['chemin']}){eta} ...", flush=True)
-        al_p = os.path.join(zdir, "alignement.csv")
-        nen, nfr, st_al = write_alignment(en, fr, al_p)
-        dat_out = os.path.join(ROOT, "overlays", "traduction_fr", sig["en"]["chemin"])
-        st_ov = build(en, fr, al_p, dat_out, os.path.join(zdir, "refus.csv"))
-        etat = dict(sig, zone=z, entrees_en=nen, entrees_fr=nfr, alignement=st_al, overlay=st_ov,
-                    duree_s=round(time.time() - t), fini=True, empreinte_dat=empreinte(en, fr, al_p))
-        tmp = etat_p + ".tmp"
-        json.dump(etat, open(tmp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-        os.replace(tmp, etat_p)
-        durees.append(time.time() - t)
-        done += 1
-        journal(ROOT, "traitement", z, "",
-                f"{st_ov.get('francais', 0) + st_ov.get('perso', 0)} lignes FR / {nen}"
-                + (" (forcé)" if a.forcer else " (refaite : DAT du jeu modifié)" if refaite else ""))
-        print(f"    ok en {durees[-1] / 60:.1f} min : {st_ov.get('francais', 0)} lignes FR / {nen}", flush=True)
-    print(f"Terminé : {done} zones traitées, {skipped} déjà faites.")
+    done = erreurs = 0
+    print(f"{len(todo)} zones avec dialogue EN + FR ({skipped} déjà à jour, {len(a_faire)} à traiter"
+          + (f", {n_proc} en parallèle" if n_proc > 1 else "") + "). Ctrl+C pour interrompre (reprise automatique).")
+
+    def temps_ecoule():
+        return bool(a.max_heures) and time.time() - t0 > a.max_heures * 3600
+
+    if n_proc == 1:
+        durees = []
+        for n, (z, en, fr) in enumerate(a_faire, 1):
+            if temps_ecoule():
+                print("Temps maximum atteint : arrêt propre. Relancez la même commande pour continuer.")
+                break
+            reste = len(a_faire) - n + 1
+            eta = f", reste ~{(sum(durees) / len(durees)) * reste / 60:.0f} min" if durees else ""
+            print(f"[{n}/{len(a_faire)}] zone {z} ({signature(en)['chemin']}){eta} ...", flush=True)
+            r = traiter_zone(z, en, fr, a.forcer)
+            durees.append(r["duree"])
+            done += 1
+            _compte_rendu(r, a.forcer)
+    else:
+        from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
+        ex = ProcessPoolExecutor(max_workers=n_proc)
+        en_cours, suite, arret_annonce = {}, iter(enumerate(a_faire, 1)), False
+
+        def soumettre():
+            nonlocal arret_annonce
+            while len(en_cours) < n_proc:
+                if temps_ecoule():
+                    if not arret_annonce:
+                        arret_annonce = True
+                        print("Temps maximum atteint : arrêt propre après les zones en cours. "
+                              "Relancez la même commande pour continuer.", flush=True)
+                    return
+                try:
+                    k, (z, en, fr) = next(suite)
+                except StopIteration:
+                    return
+                en_cours[ex.submit(traiter_zone, z, en, fr, a.forcer)] = (k, z)
+                print(f"[{k}/{len(a_faire)}] zone {z} démarrée ...", flush=True)
+
+        try:
+            soumettre()
+            while en_cours:
+                faits, _ = wait(en_cours, return_when=FIRST_COMPLETED)
+                for f in faits:
+                    k, z = en_cours.pop(f)
+                    try:
+                        r = f.result()
+                    except Exception as e:  # noqa: BLE001 - une zone en erreur n'arrête pas les autres
+                        erreurs += 1
+                        print(f"    zone {z} : ERREUR {type(e).__name__}: {e}", flush=True)
+                        continue
+                    done += 1
+                    _compte_rendu(r, a.forcer)
+                soumettre()
+        finally:
+            ex.shutdown(wait=False, cancel_futures=True)
+    print(f"Terminé : {done} zones traitées, {skipped} déjà faites"
+          + (f", {erreurs} en erreur" if erreurs else "") + ".")
 
 
 if __name__ == "__main__":
