@@ -1,0 +1,251 @@
+﻿date;action;zone;nom;details
+2026-11-28 16:00:21;dat;252;Norg;12020 lignes FR, mode tout
+2026-11-28 16:03:11;dat;131;Mordion Gaol;7045 lignes FR, mode tout
+2026-11-28 16:03:37;dat;238;Windurst Waters;16168 lignes FR, mode tout
+2026-11-28 16:03:53;dat;239;Windurst Walls;9932 lignes FR, mode tout
+2026-11-28 16:04:13;dat;240;Port Windurst;15595 lignes FR, mode tout
+2026-11-28 16:04:34;dat;241;Windurst Woods;13313 lignes FR, mode tout
+2026-11-28 16:04:56;dat;244;Upper Jeuno;12722 lignes FR, mode tout
+2026-11-28 16:05:14;dat;245;Lower Jeuno;10326 lignes FR, mode tout
+2026-11-28 16:05:28;dat;250;Kazham;11583 lignes FR, mode tout
+2026-11-28 16:08:47;traitement;4;;8363 lignes FR / 8682
+2026-11-28 16:16:52;dat;241;Windurst Woods;13314 lignes FR, mode tout
+2026-11-28 16:23:17;traitement;5;;8017 lignes FR / 8426
+2026-11-28 16:26:11;traitement;6;;7478 lignes FR / 7694
+2026-11-28 16:28:44;traitement;7;;7910 lignes FR / 8333
+2026-11-28 17:25:00;traitement;8;;7609 lignes FR / 7829
+2026-11-28 17:27:13;traitement;9;;7287 lignes FR / 7515
+2026-11-28 17:29:36;traitement;10;;7519 lignes FR / 7740
+2026-11-28 17:31:52;traitement;11;;7925 lignes FR / 8243
+2026-11-28 17:34:14;traitement;12;;7083 lignes FR / 7308
+2026-11-28 17:36:39;traitement;13;;7730 lignes FR / 8138
+2026-11-28 17:39:05;traitement;14;;7117 lignes FR / 7402
+2026-11-28 17:41:42;traitement;15;;7884 lignes FR / 8148
+2026-11-28 17:44:13;traitement;16;;7164 lignes FR / 7369
+2026-11-28 17:46:53;traitement;17;;7476 lignes FR / 7694
+2026-11-28 17:50:02;traitement;18;;7164 lignes FR / 7369
+2026-11-28 17:52:16;traitement;19;;7476 lignes FR / 7694
+2026-11-28 17:54:39;traitement;20;;7164 lignes FR / 7369
+2026-11-28 17:57:12;traitement;21;;7476 lignes FR / 7694
+2026-11-28 17:59:51;traitement;22;;7118 lignes FR / 7320
+2026-11-28 18:02:20;traitement;23;;7518 lignes FR / 7736
+2026-11-28 18:04:54;traitement;24;;8530 lignes FR / 8843
+2026-11-28 18:07:29;traitement;25;;8385 lignes FR / 8897
+2026-11-28 18:11:20;traitement;26;;12950 lignes FR / 13372
+2026-11-28 18:13:51;traitement;27;;7216 lignes FR / 7453
+2026-11-28 18:16:26;traitement;28;;7185 lignes FR / 7414
+2026-11-28 18:19:16;traitement;29;;7517 lignes FR / 7800
+2026-11-28 18:21:39;traitement;30;;7528 lignes FR / 7825
+2026-11-28 18:23:52;traitement;31;;7545 lignes FR / 7766
+2026-11-28 18:26:14;traitement;32;;7802 lignes FR / 8020
+2026-11-28 18:28:39;traitement;33;;7372 lignes FR / 7603
+2026-11-28 18:31:19;traitement;34;;7268 lignes FR / 7492
+2026-11-28 18:33:58;traitement;35;;7564 lignes FR / 7804
+2026-11-28 18:36:13;traitement;36;;7601 lignes FR / 7987
+2026-11-28 18:38:44;traitement;37;;7379 lignes FR / 7572
+2026-11-28 18:41:00;traitement;38;;7366 lignes FR / 7560
+2026-11-28 18:43:26;traitement;39;;7183 lignes FR / 7393
+2026-11-28 18:45:39;traitement;40;;7183 lignes FR / 7393
+2026-11-28 18:47:53;traitement;41;;7183 lignes FR / 7393
+2026-11-28 18:50:10;traitement;42;;7188 lignes FR / 7398
+2026-11-28 18:56:09;traitement;43;;7730 lignes FR / 7950
+2026-11-28 18:58:50;traitement;44;;7388 lignes FR / 7598
+2026-11-28 19:01:05;traitement;45;;7936 lignes FR / 8191
+2026-11-28 19:03:22;traitement;46;;7124 lignes FR / 7333
+2026-11-28 19:05:25;traitement;47;;7124 lignes FR / 7333
+2026-11-28 19:07:41;traitement;48;;7954 lignes FR / 8253
+2026-11-28 19:09:54;traitement;50;;13684 lignes FR / 14384
+2026-11-28 19:12:17;traitement;51;;9391 lignes FR / 9785
+2026-11-28 19:14:31;traitement;52;;7507 lignes FR / 7735
+2026-11-28 19:18:20;traitement;53;;11555 lignes FR / 12005
+2026-11-28 19:20:46;traitement;54;;9537 lignes FR / 10181
+2026-11-28 19:23:20;traitement;55;;7462 lignes FR / 7675
+2026-11-28 19:25:32;traitement;56;;7462 lignes FR / 7674
+2026-11-28 19:27:51;traitement;57;;7747 lignes FR / 7973
+2026-11-28 19:28:18;dat;241;Windurst Woods;13313 lignes FR, mode tout
+2026-11-28 20:07:19;dat;1;Phanauet Channel;7220 lignes FR, mode tout
+2026-11-28 20:07:32;dat;2;Carpenters' Landing;7304 lignes FR, mode tout
+2026-11-28 20:07:45;dat;3;Manaclipper;7209 lignes FR, mode tout
+2026-11-28 20:07:58;dat;4;Bibiki Bay;8363 lignes FR, mode tout
+2026-11-28 20:08:12;dat;5;Uleguerand Range;8017 lignes FR, mode tout
+2026-11-28 20:08:25;dat;6;Bearclaw Pinnacle;7478 lignes FR, mode tout
+2026-11-28 20:08:38;dat;7;Attohwa Chasm;7910 lignes FR, mode tout
+2026-11-28 20:08:49;dat;8;Boneyard Gully;7609 lignes FR, mode tout
+2026-11-28 20:09:00;dat;9;Pso'Xja;7287 lignes FR, mode tout
+2026-11-28 20:09:12;dat;10;The Shrouded Maw;7519 lignes FR, mode tout
+2026-11-28 20:09:25;dat;11;Oldton Movalpolos;7925 lignes FR, mode tout
+2026-11-28 20:09:38;dat;12;Newton Movalpolos;7083 lignes FR, mode tout
+2026-11-28 20:09:50;dat;13;Mine Shaft #2716;7730 lignes FR, mode tout
+2026-11-28 20:10:03;dat;14;Hall of Transference;7117 lignes FR, mode tout
+2026-11-28 20:10:17;dat;15;Abyssea - Konschtat;7884 lignes FR, mode tout
+2026-11-28 20:10:30;dat;16;Promyvion - Holla;7164 lignes FR, mode tout
+2026-11-28 20:10:42;dat;17;Spire of Holla;7476 lignes FR, mode tout
+2026-11-28 20:10:55;dat;18;Promyvion - Dem;7164 lignes FR, mode tout
+2026-11-28 20:11:13;dat;19;Spire of Dem;7476 lignes FR, mode tout
+2026-11-28 20:11:26;dat;20;Promyvion - Mea;7164 lignes FR, mode tout
+2026-11-28 20:11:36;dat;21;Spire of Mea;7476 lignes FR, mode tout
+2026-11-28 20:11:48;dat;22;Promyvion - Vahzl;7118 lignes FR, mode tout
+2026-11-28 20:12:00;dat;23;Spire of Vahzl;7518 lignes FR, mode tout
+2026-11-28 20:12:11;dat;24;Lufaise Meadows;8530 lignes FR, mode tout
+2026-11-28 20:12:21;dat;25;Misareaux Coast;8385 lignes FR, mode tout
+2026-11-28 20:12:38;dat;26;Tavnazian Safehold;12950 lignes FR, mode tout
+2026-11-28 20:12:48;dat;27;Phomiuna Aqueducts;7216 lignes FR, mode tout
+2026-11-28 20:12:57;dat;28;Sacrarium;7185 lignes FR, mode tout
+2026-11-28 20:13:07;dat;29;Riverne - Site #B01;7517 lignes FR, mode tout
+2026-11-28 20:13:18;dat;30;Riverne - Site #A01;7528 lignes FR, mode tout
+2026-11-28 20:13:29;dat;31;Monarch Linn;7545 lignes FR, mode tout
+2026-11-28 20:13:39;dat;32;Sealion's Den;7802 lignes FR, mode tout
+2026-11-28 20:13:51;dat;33;Al'Taieu;7372 lignes FR, mode tout
+2026-11-28 20:14:01;dat;34;Grand Palace of Hu'Xzoi;7268 lignes FR, mode tout
+2026-11-28 20:14:12;dat;35;The Garden of Ru'Hmet;7564 lignes FR, mode tout
+2026-11-28 20:14:24;dat;36;Empyreal Paradox;7601 lignes FR, mode tout
+2026-11-28 20:14:33;dat;37;Temenos;7379 lignes FR, mode tout
+2026-11-28 20:14:43;dat;38;Apollyon;7366 lignes FR, mode tout
+2026-11-28 20:14:53;dat;39;Dynamis - Valkurm;7183 lignes FR, mode tout
+2026-11-28 20:15:03;dat;40;Dynamis - Buburimu;7183 lignes FR, mode tout
+2026-11-28 20:15:13;dat;41;Dynamis - Qufim;7183 lignes FR, mode tout
+2026-11-28 20:15:23;dat;42;Dynamis - Tavnazia;7188 lignes FR, mode tout
+2026-11-28 20:15:34;dat;43;Diorama Abdhaljs-Ghelsba;7730 lignes FR, mode tout
+2026-11-28 20:15:44;dat;44;Abdhaljs Isle-Purgonorgo;7388 lignes FR, mode tout
+2026-11-28 20:15:54;dat;45;Abyssea - Tahrongi;7936 lignes FR, mode tout
+2026-11-28 20:16:03;dat;46;Open sea route to Al Zahbi;7124 lignes FR, mode tout
+2026-11-28 20:16:12;dat;47;Open sea route to Mhaura;7124 lignes FR, mode tout
+2026-11-28 20:16:23;dat;48;Al Zahbi;7954 lignes FR, mode tout
+2026-11-28 20:16:34;dat;50;Aht Urhgan Whitegate;13685 lignes FR, mode tout
+2026-11-28 20:16:46;dat;51;Wajaom Woodlands;9391 lignes FR, mode tout
+2026-11-28 20:16:58;dat;52;Bhaflau Thickets;7507 lignes FR, mode tout
+2026-11-28 20:17:13;dat;53;Nashmau;11555 lignes FR, mode tout
+2026-11-28 20:17:27;dat;54;Arrapago Reef;9537 lignes FR, mode tout
+2026-11-28 20:17:38;dat;55;Ilrusi Atoll;7462 lignes FR, mode tout
+2026-11-28 20:17:47;dat;56;Periqia;7462 lignes FR, mode tout
+2026-11-28 20:17:56;dat;57;Talacca Cove;7747 lignes FR, mode tout
+2026-11-28 20:18:08;dat;131;Mordion Gaol;7045 lignes FR, mode tout
+2026-11-28 20:18:30;dat;238;Windurst Waters;16168 lignes FR, mode tout
+2026-11-28 20:18:42;dat;239;Windurst Walls;9932 lignes FR, mode tout
+2026-11-28 20:19:00;dat;240;Port Windurst;15595 lignes FR, mode tout
+2026-11-28 20:19:18;dat;241;Windurst Woods;13313 lignes FR, mode tout
+2026-11-28 20:19:34;dat;244;Upper Jeuno;12722 lignes FR, mode tout
+2026-11-28 20:19:48;dat;245;Lower Jeuno;10326 lignes FR, mode tout
+2026-11-28 20:20:00;dat;250;Kazham;11583 lignes FR, mode tout
+2026-11-28 20:20:13;dat;252;Norg;12020 lignes FR, mode tout
+2026-11-28 20:28:02;traitement;58;;7141 lignes FR / 7354
+2026-11-28 20:31:25;traitement;59;;7141 lignes FR / 7354
+2026-11-28 20:34:30;traitement;60;;7416 lignes FR / 7633
+2026-11-28 20:37:33;traitement;61;;8488 lignes FR / 8886
+2026-11-28 20:41:10;traitement;62;;7837 lignes FR / 8165
+2026-11-28 20:43:59;traitement;63;;7302 lignes FR / 7509
+2026-11-28 20:46:19;traitement;64;;7577 lignes FR / 7792
+2026-11-28 20:49:03;traitement;65;;9286 lignes FR / 9600
+2026-11-28 20:51:35;traitement;66;;7456 lignes FR / 7669
+2026-11-28 20:53:35;traitement;67;;7836 lignes FR / 8160
+2026-11-28 20:56:08;traitement;68;;8680 lignes FR / 9138
+2026-11-28 20:59:18;traitement;69;;7478 lignes FR / 7699
+2026-11-28 21:02:28;traitement;70;;9951 lignes FR / 10432
+2026-11-28 21:06:35;traitement;71;;11435 lignes FR / 11708
+2026-11-28 21:09:08;traitement;72;;7588 lignes FR / 7964
+2026-11-28 21:11:46;traitement;73;;7247 lignes FR / 7452
+2026-11-28 21:14:24;traitement;74;;7276 lignes FR / 7483
+2026-11-28 21:17:13;traitement;75;;7243 lignes FR / 7448
+2026-11-28 21:19:55;traitement;76;;7243 lignes FR / 7448
+2026-11-28 21:22:31;traitement;77;;7481 lignes FR / 7707
+2026-11-28 21:25:11;traitement;78;;7856 lignes FR / 8133
+2026-11-28 21:27:49;traitement;79;;8759 lignes FR / 9239
+2026-11-28 21:33:00;traitement;80;;15064 lignes FR / 15870
+2026-11-28 21:36:06;traitement;81;;8668 lignes FR / 9003
+2026-11-28 21:38:55;traitement;82;;9068 lignes FR / 9543
+2026-11-28 21:41:44;traitement;83;;8709 lignes FR / 9061
+2026-11-28 21:44:18;traitement;84;;9077 lignes FR / 9745
+2026-11-28 21:46:48;traitement;85;;8077 lignes FR / 8358
+2026-11-28 21:49:22;traitement;86;;7231 lignes FR / 7441
+2026-11-28 21:54:35;traitement;87;;14257 lignes FR / 14873
+2026-11-28 21:57:34;traitement;88;;8788 lignes FR / 9119
+2026-11-28 22:00:24;traitement;89;;8969 lignes FR / 9335
+2026-11-28 22:03:21;traitement;90;;8770 lignes FR / 9114
+2026-11-28 22:05:58;traitement;91;;8919 lignes FR / 9411
+2026-11-28 22:13:06;traitement;100;;12209 lignes FR / 12546
+2026-11-28 22:17:23;traitement;101;;11641 lignes FR / 11987
+2026-11-28 22:21:32;traitement;102;;12040 lignes FR / 12808
+2026-11-28 22:25:31;traitement;103;;12057 lignes FR / 12359
+2026-11-28 22:29:50;traitement;104;;12780 lignes FR / 13126
+2026-11-28 22:37:50;traitement;92;;7815 lignes FR / 8081
+2026-11-28 22:40:53;traitement;93;;7349 lignes FR / 7564
+2026-11-28 22:46:25;traitement;94;;14502 lignes FR / 15125
+2026-11-28 22:49:27;traitement;95;;8955 lignes FR / 9301
+2026-11-29 09:08:14;traitement;96;;8842 lignes FR / 9232
+2026-11-29 09:11:13;traitement;97;;8546 lignes FR / 8983
+2026-11-29 09:14:07;traitement;98;;9594 lignes FR / 10217
+2026-11-29 09:16:52;traitement;99;;8073 lignes FR / 8402
+2026-11-29 09:21:48;traitement;105;;12371 lignes FR / 13074
+2026-11-29 09:26:41;traitement;106;;12210 lignes FR / 12541
+2026-11-29 09:31:46;traitement;107;;11694 lignes FR / 12053
+2026-11-29 09:36:31;traitement;108;;11620 lignes FR / 12106
+2026-11-29 09:41:05;traitement;109;;12540 lignes FR / 12862
+2026-11-29 09:48:53;traitement;160;;10346 lignes FR / 10636
+2026-11-29 09:54:25;traitement;110;;11925 lignes FR / 12453
+2026-11-29 09:59:17;traitement;163;;7563 lignes FR / 7835
+2026-11-29 10:04:45;traitement;111;;12497 lignes FR / 12943
+2026-11-29 10:08:59;traitement;112;;11188 lignes FR / 11910
+2026-11-29 10:12:56;traitement;113;;11013 lignes FR / 11292
+2026-11-29 10:16:42;traitement;114;;10863 lignes FR / 11126
+2026-11-29 10:23:27;traitement;168;;7530 lignes FR / 7745
+2026-11-29 10:28:59;traitement;115;;12151 lignes FR / 12527
+2026-11-29 10:33:50;traitement;116;;11702 lignes FR / 12055
+2026-11-29 10:38:34;traitement;117;;11640 lignes FR / 12135
+2026-11-29 10:46:07;traitement;157;;10301 lignes FR / 10521
+2026-11-29 10:49:35;traitement;158;;10324 lignes FR / 10558
+2026-11-29 10:53:24;traitement;184;;11530 lignes FR / 11884
+2026-11-29 10:55:42;traitement;242;;8956 lignes FR / 9687
+2026-11-29 11:03:56;traitement;118;;12051 lignes FR / 12352
+2026-11-29 11:07:02;traitement;179;;7699 lignes FR / 7947
+2026-11-29 11:11:35;traitement;119;;12345 lignes FR / 12659
+2026-11-29 11:15:33;traitement;120;;12049 lignes FR / 12658
+2026-11-29 11:19:28;traitement;121;;12000 lignes FR / 12297
+2026-11-29 11:23:48;traitement;122;;11346 lignes FR / 11667
+2026-11-29 11:28:08;traitement;123;;11800 lignes FR / 12127
+2026-11-29 11:32:22;traitement;124;;10904 lignes FR / 11161
+2026-11-29 11:41:12;traitement;247;;11369 lignes FR / 12523
+2026-11-29 11:50:10;traitement;251;;7385 lignes FR / 7675
+2026-11-29 11:55:46;traitement;125;;11537 lignes FR / 11848
+2026-11-29 11:59:49;traitement;126;;12350 lignes FR / 12825
+2026-11-29 12:03:58;traitement;127;;11171 lignes FR / 11572
+2026-11-29 12:07:52;traitement;128;;10476 lignes FR / 10848
+2026-11-29 12:10:20;traitement;129;;7169 lignes FR / 7374
+2026-11-29 12:14:26;traitement;130;;11431 lignes FR / 11714
+2026-11-29 12:17:11;traitement;132;;7819 lignes FR / 8139
+2026-11-29 12:19:40;traitement;134;;7182 lignes FR / 7392
+2026-11-29 12:22:15;traitement;135;;7632 lignes FR / 7835
+2026-11-29 12:24:57;traitement;136;;8309 lignes FR / 8730
+2026-11-29 12:27:32;traitement;137;;8170 lignes FR / 8787
+2026-11-29 12:30:15;traitement;138;;7695 lignes FR / 7982
+2026-11-29 12:32:53;traitement;139;;7755 lignes FR / 8002
+2026-11-29 12:35:14;traitement;140;;7772 lignes FR / 7994
+2026-11-29 12:37:39;traitement;141;;7171 lignes FR / 7408
+2026-11-29 12:40:08;traitement;142;;7248 lignes FR / 7481
+2026-11-29 12:43:53;traitement;143;;7258 lignes FR / 7659
+2026-11-29 12:47:42;traitement;144;;7529 lignes FR / 7771
+2026-11-29 12:51:14;traitement;145;;7242 lignes FR / 7545
+2026-11-29 12:54:31;traitement;146;;7484 lignes FR / 7725
+2026-11-29 12:57:57;traitement;147;;7592 lignes FR / 7832
+2026-11-29 13:01:25;traitement;148;;7363 lignes FR / 7582
+2026-11-29 13:04:54;traitement;149;;7767 lignes FR / 8040
+2026-11-29 13:08:38;traitement;150;;7189 lignes FR / 7436
+2026-11-29 13:12:16;traitement;151;;8082 lignes FR / 8343
+2026-11-29 13:15:57;traitement;152;;7205 lignes FR / 7406
+2026-11-29 13:21:05;traitement;153;;11205 lignes FR / 11647
+2026-11-29 13:23:46;traitement;154;;7305 lignes FR / 7542
+2026-11-29 13:26:25;traitement;155;;7488 lignes FR / 7901
+2026-11-29 13:29:11;traitement;156;;7960 lignes FR / 8240
+2026-11-29 13:33:40;traitement;159;;11356 lignes FR / 11737
+2026-11-29 13:36:19;traitement;161;;7403 lignes FR / 7643
+2026-11-29 13:39:16;traitement;162;;7104 lignes FR / 7811
+2026-11-29 13:42:05;traitement;164;;8611 lignes FR / 8922
+2026-11-29 13:44:37;traitement;165;;7654 lignes FR / 7957
+2026-11-29 13:48:41;traitement;166;;10454 lignes FR / 10795
+2026-11-29 13:52:51;traitement;167;;10417 lignes FR / 10743
+2026-11-29 13:57:12;traitement;169;;10463 lignes FR / 10732
+2026-11-29 13:59:49;traitement;170;;7683 lignes FR / 7921
+2026-11-29 14:02:36;traitement;171;;8332 lignes FR / 8685
+2026-11-29 14:06:45;traitement;172;;10335 lignes FR / 10714
+2026-11-29 14:11:08;traitement;173;;10340 lignes FR / 10693
+2026-11-29 14:14:44;traitement;174;;11193 lignes FR / 11524
+2026-11-29 14:17:00;traitement;175;;8638 lignes FR / 9052

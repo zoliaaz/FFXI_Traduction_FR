@@ -35,13 +35,134 @@
   },
   {
    "id": "ce2dcacd",
-   "nom": "Windurst Mission 1-1 (part 1 (Windurst Port))",
+   "nom": "Windurst Mission 1-1 (part 1)",
    "extension": "Windurst",
    "zone": 240,
    "debut": 3361,
    "fin": 3370,
    "debut_texte": "What are you doing loitering around here all willy-nilly? This is a training room for magic spells. If you're not careful, you'll get fried to a crisp...or worse!<7F:31>",
    "fin_texte": "Good luck!\n(You'll need it...)<7F:31>",
+   "note": ""
+  },
+  {
+   "id": "d53b6cae",
+   "nom": "ZM4: The Temple of Uggalepih",
+   "extension": "Rise of the Zilart",
+   "zone": 163,
+   "debut": 7677,
+   "fin": 7709,
+   "debut_texte": "Wait. Lay down thy blades.<7F:31>",
+   "fin_texte": "Here is the first fragment to start thee on thy journey.\nNow, be off! There is not much time.<7F:31>",
+   "note": ""
+  },
+  {
+   "id": "bb8c16ff",
+   "nom": "ZM7 - The Chamber of Oracles",
+   "extension": "Rise of the Zilart",
+   "zone": 168,
+   "debut": 7606,
+   "fin": 7638,
+   "debut_texte": "So that is how it works...\nIt is as if this place has been waiting for your arrival.<7F:31>",
+   "fin_texte": "A prismatic crystal...\nYou should probably take this with you on your journey. I will take a shard of it as well.<7F:31>",
+   "note": ""
+  },
+  {
+   "id": "1470115a",
+   "nom": "ZM8 - Return to Delkfutt's Tower (part1) (optional)",
+   "extension": "Rise of the Zilart",
+   "zone": 245,
+   "debut": 8410,
+   "fin": 8419,
+   "debut_texte": "Like I told you in Norg, I haven't seen Verena. After you met her in Castle Oztroja, she came back here and locked herself in her room.<7F:31>",
+   "fin_texte": "I'll be ready in the blink of an eye. Somebody's going to be sorry they ever laid a finger on her!<7F:31>",
+   "note": ""
+  },
+  {
+   "id": "727f09ea",
+   "nom": "ZM8 - Return to Delkfutt's Tower (part2 optional)",
+   "extension": "Rise of the Zilart",
+   "zone": 184,
+   "debut": 7357,
+   "fin": 7371,
+   "debut_texte": "What exactly is going on here? There was no reason for Verena to be involved in the first place.<7F:31>",
+   "fin_texte": "Just hold on a little bit longer, Verena. I'm coming.<7F:31>",
+   "note": ""
+  },
+  {
+   "id": "226cdb14",
+   "nom": "ZM8 - Return to Delkfutt's Tower (part3)",
+   "extension": "Rise of the Zilart",
+   "zone": 179,
+   "debut": 7609,
+   "fin": 7630,
+   "debut_texte": "Ha, were you three still alive?\nNow you can watch as life is breathed into the Chrysalis Core once again!<7F:31>",
+   "fin_texte": "Ah, we have an uninvited guest...<7F:31>",
+   "note": ""
+  },
+  {
+   "id": "7be7ca0c",
+   "nom": "ZM8 - Return to Delkfutt's Tower (part4) ( avant BCNM)",
+   "extension": "Rise of the Zilart",
+   "zone": 179,
+   "debut": 7631,
+   "fin": 7632,
+   "debut_texte": "So you have come here to die, have you? Well, I'll give you the honor of being taken down by my blade.<7F:31>",
+   "fin_texte": "This is your end. Perish, fools, in the name of the crystal!<7F:34:00><7F:31>",
+   "note": ""
+  },
+  {
+   "id": "4d2e7336",
+   "nom": "ZM8 - Return to Delkfutt's Tower (part5)",
+   "extension": "Rise of the Zilart",
+   "zone": 179,
+   "debut": 7633,
+   "fin": 7688,
+   "debut_texte": "Wh-why?\nI am the will...of the crystal... How could I be defeated by mere mortals?<7F:31>",
+   "fin_texte": "I'm going back to Norg. I'll see if my father can give us any help.<7F:31>",
+   "note": ""
+  },
+  {
+   "id": "598eba36",
+   "nom": "ZM9 - Ro'Maeve (part1) optional",
+   "extension": "Rise of the Zilart",
+   "zone": 245,
+   "debut": 8422,
+   "fin": 8436,
+   "debut_texte": "Oh, it's you. I see that you made it out of there alive.<7F:31>",
+   "fin_texte": "I appreciate you traveling here, <08>. However, I don't know if I can carry on this game with Eald'narche anymore.<7F:31>",
+   "note": ""
+  },
+  {
+   "id": "f54e349c",
+   "nom": "ZM9 - Ro'Maeve (part2)",
+   "extension": "Rise of the Zilart",
+   "zone": 252,
+   "debut": 10141,
+   "fin": 10156,
+   "debut_texte": "Arrrg, I heard from Lion about what happened at Delkfutt's Tower.<7F:31>",
+   "fin_texte": "...<7F:31>",
+   "note": ""
+  },
+  {
+   "id": "ccaafa24",
+   "nom": "ZM11 - The Hall of the Gods",
+   "extension": "Rise of the Zilart",
+   "zone": 252,
+   "debut": 10742,
+   "fin": 10751,
+   "debut_texte": "Arrrg, so ya say ya couldn't journey deeper into the temple because a grate was blockin' yer way?<7F:31>",
+   "fin_texte": "But now that me thinks of it, that crystal she found in Zi'Tah may be jus' what we're lookin' fer.<7F:31>",
+   "note": ""
+  },
+  {
+   "id": "1751d004",
+   "nom": "ZM12 - The Mithra and the Crystal (part1)",
+   "extension": "Rise of the Zilart",
+   "zone": 247,
+   "debut": 10249,
+   "fin": 10257,
+   "debut_texte": "Wow, this is incrrredible!<7F:31>",
+   "fin_texte": "Place it into the hollow in the center of that wall and see what happens for yourself. You wouldn't want me to spoil it for you now, would you? Hehehe.<7F:31>",
    "note": ""
   }
  ]

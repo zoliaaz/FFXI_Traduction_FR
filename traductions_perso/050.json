@@ -1,0 +1,11 @@
+{
+ "lignes": {
+  "<0C:00>[Ma'am/Sir], have you ever seen an aurora?<7F:31>": {
+   "texte": "<0C:00>[Madame/Monsieur], Dis, tu as déjà vu une aurore boréale ?<7F:31>",
+   "origine": "perso",
+   "texte_se": "",
+   "en_id": 5111,
+   "date": "2026-11-28 20:26"
+  }
+ }
+}
