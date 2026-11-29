@@ -26,12 +26,13 @@ from dat_lookup import load_tables, resolve  # noqa: E402
 from ffxi_dialog import decode, read_dialog, read_raw_entries  # noqa: E402
 import communs as communs_mod  # noqa: E402
 import missions  # noqa: E402
+import fusion_perso  # noqa: E402
 from traiter_zones import EN_BASE, FR_BASE, is_dialog, signature  # noqa: E402
 from traiter_zones import build as build_dat  # noqa: E402
 from traiter_zones import empreinte as empreinte_dat  # noqa: E402
 from traiter_zones import journal  # noqa: E402
 
-PORT = 8765
+PORT = 8777
 WEB = os.path.join(HERE, "web")
 LOCK = threading.Lock()
 
@@ -562,6 +563,9 @@ class H(BaseHTTPRequestHandler):
             elif u.path == "/api/missions/export":
                 self._json({"format": "traduction-ffxi-missions", "version": 1,
                             "date": datetime.now().strftime("%Y-%m-%d %H:%M"), "missions": missions.lire()})
+            elif u.path == "/api/fusion/conflits":
+                self._json(fusion_perso.lister(PERSO_DIR(), os.path.join(ROOT(), "fusion"),
+                                               int(q.get("offset", 0)), int(q.get("limit", 20)), q.get("cible", "")))
             elif u.path == "/api/lot":
                 self._json(lot_etat())
             elif u.path == "/api/config":
@@ -579,6 +583,13 @@ class H(BaseHTTPRequestHandler):
             d = self._body()
             if u.path == "/api/ligne":
                 self._json(enregistrer(int(d["zone"]), int(d["id"]), d.get("texte", "")))
+            elif u.path == "/api/fusion/importer":
+                self._json(fusion_perso.importer(PERSO_DIR(), os.path.join(ROOT(), "fusion"),
+                                                 os.path.join(ROOT(), "sauvegardes"), d.get("fichiers", [])))
+            elif u.path == "/api/fusion/resoudre":
+                self._json(fusion_perso.resoudre(PERSO_DIR(), os.path.join(ROOT(), "fusion"),
+                                                 os.path.join(ROOT(), "sauvegardes"), d.get("choix", ""),
+                                                 d.get("ids"), d.get("cible", "")))
             elif u.path == "/api/generer":
                 self._json(generer(int(d["zone"])))
             elif u.path == "/api/lot/demarrer":
@@ -652,17 +663,37 @@ class Serveur(ThreadingHTTPServer):
         super().server_bind()
 
 
-def main():
-    port = PORT
-    if "--port" in sys.argv:
-        port = int(sys.argv[sys.argv.index("--port") + 1])
-    url = f"http://127.0.0.1:{port}/"
+def est_notre_interface(port):
+    """Vrai si ce port est déjà occupé par cette interface (et pas par un autre logiciel)."""
+    import urllib.request
     try:
-        srv = Serveur(("127.0.0.1", port), H)
-    except OSError:
-        print("L'interface est déjà ouverte (une autre fenêtre la fait tourner) : ouverture du navigateur.")
-        if "--sans-navigateur" not in sys.argv:
-            webbrowser.open(url)
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/config", timeout=1.5) as r:
+            j = json.load(r)
+        return isinstance(j, dict) and "jeu_ok" in j and "sortie_ok" in j
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def main():
+    port0 = PORT
+    if "--port" in sys.argv:
+        port0 = int(sys.argv[sys.argv.index("--port") + 1])
+    srv = None
+    # port occupé par un autre logiciel : on essaie le suivant (jusqu'à 20 ports)
+    for port in range(port0, port0 + 20):
+        url = f"http://127.0.0.1:{port}/"
+        try:
+            srv = Serveur(("127.0.0.1", port), H)
+            break
+        except OSError:
+            if est_notre_interface(port):
+                print("L'interface est déjà ouverte (une autre fenêtre la fait tourner) : ouverture du navigateur.")
+                if "--sans-navigateur" not in sys.argv:
+                    webbrowser.open(url)
+                return
+            print(f"Le port {port} est utilisé par un autre logiciel : essai du suivant.")
+    if srv is None:
+        print(f"Aucun port libre entre {port0} et {port0 + 19}. Fermez l'autre logiciel ou choisissez un port avec --port.")
         return
     print(f"Interface de traduction : {url}")
     print("Laissez cette fenêtre ouverte. Fermez-la pour arrêter l'interface.")

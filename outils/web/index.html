@@ -81,6 +81,7 @@ td.date.vieux{color:var(--mod);font-weight:600}
     <button data-tab="zones" class="on">Zones</button>
     <button data-tab="trad">Traduction</button>
     <button data-tab="missions">Missions</button>
+    <button data-tab="fusion">Fusion</button>
     <button data-tab="reglages">Réglages</button>
     <button data-tab="aide">Aide</button>
   </nav>
@@ -209,6 +210,34 @@ td.date.vieux{color:var(--mod);font-weight:600}
 </section>
 
 <!-- ============================== RÉGLAGES -->
+<section id="fusion">
+  <div class="card">
+    <h2>Importer des traductions d'un autre dossier</h2>
+    <p class="muted">Choisissez un ou plusieurs fichiers du dossier <code>traductions_perso</code> d'un autre utilisateur (<code>050.json</code>, <code>252.json</code>, <code>commun.json</code>...). Le nom du fichier doit rester celui d'origine : il indique la zone.
+    Les lignes que vous n'avez pas sont ajoutées. Quand vos deux traductions diffèrent, <b>rien n'est modifié</b> : le conflit est mis de côté ci-dessous, et vous le tranchez quand vous voulez.</p>
+    <div class="row">
+      <input type="file" id="fFich" accept=".json,application/json" multiple>
+      <span class="msg" id="fMsg"></span>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Conflits à trancher <span class="muted" id="fNb"></span></h2>
+    <p class="muted">Vous pouvez en traiter quelques-uns, fermer l'outil et revenir plus tard : ceux que vous n'avez pas tranchés restent ici. Vos propres traductions ne changent que si vous choisissez « Prendre l'importée » (une copie datée est faite dans <code>sauvegardes\</code>).</p>
+    <div class="row" id="fBarre" style="display:none">
+      <label>Zone : <select id="fCible"></select></label>
+      <span class="sep"></span>
+      <span class="muted">Pour tous les conflits de ce filtre :</span>
+      <button class="b2 ftous" data-choix="locale">Garder les miennes</button>
+      <button class="b2 ftous" data-choix="importee">Prendre les importées</button>
+      <button class="b2 ftous" data-choix="recente">Garder la plus récente</button>
+    </div>
+    <div id="fListe" style="margin-top:12px"></div>
+    <div class="pager" id="fPager" style="display:none">
+      <button class="b2" id="fPrec">←</button><span id="fPage"></span><button class="b2" id="fSuiv">→</button>
+    </div>
+  </div>
+</section>
+
 <section id="reglages">
   <div class="card" id="cfgAlerte" style="display:none;border-color:var(--mod)">
     <b>Bienvenue !</b> Indiquez d'abord où est installé le jeu, puis où enregistrer le travail.
@@ -245,6 +274,7 @@ td.date.vieux{color:var(--mod);font-weight:600}
       <li>Un menu : une option par ligne après <span class="chip">Menu</span>, dans le même ordre que l'anglais.</li>
       <li>Laisser vide puis enregistrer = revenir à la VF SE (ou à l'anglais).</li>
     </ol>
+    <p class="muted">Pour récupérer les traductions d'un autre utilisateur, utilisez l'onglet <b>Fusion</b> : les différences sont mises de côté et vous les tranchez quand vous voulez.</p>
     <p class="muted">Vos traductions sont dans <code>traductions_perso\</code>, rangées par texte anglais : elles survivent aux mises à jour d'Horizon.</p>
   </div>
 </section>
@@ -287,6 +317,81 @@ function rendre(s){
   s.replace(TAG, (m, _g, i) => { out += esc(s.slice(last, i)) + `<span class="chip" title="${esc(m)}" data-t="${esc(m)}">${esc(lab(m))}</span>`; last = i + m.length; });
   return out + esc(s.slice(last));
 }
+
+// ---------- FUSION (import de traductions d'un autre dossier)
+const F = {page: 0, par: 20, cible: '', total: 0};
+const nomCible = c => c === 'commun' ? 'Lignes communes (commun.json)'
+  : 'Zone ' + c + ((zones.find(z => z.zone === +c) || {}).nom ? ' — ' + zones.find(z => z.zone === +c).nom : '');
+async function chargerFusion(){
+  const r = await api(`/api/fusion/conflits?offset=${F.page * F.par}&limit=${F.par}&cible=${encodeURIComponent(F.cible)}`);
+  F.total = r.total;
+  if (F.page > 0 && !r.conflits.length) { F.page = Math.max(0, Math.ceil(r.total / F.par) - 1); return chargerFusion(); }
+  $('#fNb').textContent = r.total_general ? `(${r.total_general})` : '';
+  const sel = $('#fCible');
+  sel.innerHTML = `<option value="">Toutes (${r.total_general})</option>` +
+    Object.entries(r.cibles).map(([c, n]) => `<option value="${esc(c)}">${esc(nomCible(c))} (${n})</option>`).join('');
+  if (F.cible && !(F.cible in r.cibles)) { F.cible = ''; F.page = 0; return chargerFusion(); }
+  sel.value = F.cible;
+  $('#fBarre').style.display = r.total_general ? '' : 'none';
+  $('#fListe').innerHTML = r.total_general ? r.conflits.map(c => `<div class="ligne" data-id="${esc(c.id)}">
+    <div class="tete"><b>${esc(nomCible(c.cible))}</b><span class="sp"></span><span>${esc(c.source)}</span></div>
+    <div class="lab">Anglais</div><div class="txt">${rendre(c.en)}</div>
+    <div class="cols" style="margin-top:8px">
+      <div><div class="lab">Ma version${c.locale.date ? ' · ' + esc(c.locale.date) : ''}${c.plus_recente === 'locale' ? ' · plus récente' : ''}</div>
+        <div class="txt">${c.locale.texte ? rendre(c.locale.texte) : '<span class="muted">(aucune)</span>'}</div>
+        <p><button class="b2 fchoix" data-choix="locale">Garder la mienne</button></p></div>
+      <div><div class="lab">Version importée${c.importee.date ? ' · ' + esc(c.importee.date) : ''}${c.plus_recente === 'importee' ? ' · plus récente' : ''}</div>
+        <div class="txt">${rendre(c.importee.texte)}</div>
+        <p><button class="b2 fchoix" data-choix="importee">Prendre l'importée</button></p></div>
+    </div></div>`).join('') : '<p class="muted">Aucun conflit en attente.</p>';
+  const pages = Math.max(1, Math.ceil(r.total / F.par));
+  $('#fPager').style.display = pages > 1 ? '' : 'none';
+  $('#fPage').textContent = `page ${F.page + 1} / ${pages}`;
+  $('#fPrec').disabled = F.page === 0; $('#fSuiv').disabled = F.page + 1 >= pages;
+}
+function msgFusion(txt, ok){ const m = $('#fMsg'); m.textContent = txt; m.className = 'msg ' + (ok ? 'ok' : 'err'); }
+$('#fFich').onchange = async e => {
+  const fichiers = [], illisibles = [];
+  for (const f of e.target.files) {
+    try { fichiers.push({nom: f.name, donnees: JSON.parse(await f.text())}); } catch (_) { illisibles.push(f.name); }
+  }
+  e.target.value = '';
+  if (!fichiers.length) return msgFusion('Aucun fichier JSON lisible.' + (illisibles.length ? ' (' + illisibles.join(', ') + ')' : ''), false);
+  try {
+    const b = await api('/api/fusion/importer', {fichiers});
+    const p = [`${b.ajoutees} ligne(s) ajoutée(s)`, `${b.identiques} identique(s)`, `${b.conflits} conflit(s) à trancher`];
+    if (b.en_attente) p.push(`${b.en_attente} déjà en attente`);
+    if (b.refuses) p.push(`${b.refuses} déjà refusée(s) auparavant`);
+    if (b.invalides) p.push(`${b.invalides} entrée(s) invalide(s) ignorée(s)`);
+    const ign = [...b.ignores, ...illisibles];
+    if (ign.length) p.push("fichier(s) ignoré(s) : " + ign.join(', ') + " (le nom doit rester celui d'origine, ex. 050.json)");
+    msgFusion(p.join(' · ') + (b.ajoutees ? ' — pensez à « Générer tous les DAT » pour en tenir compte.' : ''), !ign.length);
+    F.page = 0; chargerFusion();
+  } catch (err) { msgFusion(err.message, false); }
+};
+async function trancher(choix, ids, cible){
+  const r = await api('/api/fusion/resoudre', {choix, ids, cible});
+  const p = [];
+  if (r.importees) p.push(`${r.importees} importée(s) retenue(s) — pensez à « Générer tous les DAT »`);
+  if (r.gardees) p.push(`${r.gardees} de vos version(s) gardée(s)`);
+  if (r.egalites) p.push(`${r.egalites} laissée(s) en attente (dates identiques ou absentes)`);
+  msgFusion(p.join(' · ') || 'Rien à faire.', true);
+  chargerFusion();
+}
+$('#fListe').onclick = e => {
+  const b = e.target.closest('.fchoix'); if (!b) return;
+  trancher(b.dataset.choix, [b.closest('.ligne').dataset.id]).catch(err => msgFusion(err.message, false));
+};
+$('#fBarre').onclick = e => {
+  const b = e.target.closest('.ftous'); if (!b) return;
+  const lib = {locale: 'garder VOS versions', importee: 'prendre les versions IMPORTÉES', recente: 'garder la version la plus récente'}[b.dataset.choix];
+  if (!confirm(`Pour les ${F.total} conflit(s) de ce filtre, ${lib} ?`)) return;
+  trancher(b.dataset.choix, null, F.cible).catch(err => msgFusion(err.message, false));
+};
+$('#fCible').onchange = e => { F.cible = e.target.value; F.page = 0; chargerFusion(); };
+$('#fPrec').onclick = () => { F.page--; chargerFusion(); };
+$('#fSuiv').onclick = () => { F.page++; chargerFusion(); };
+document.querySelector('nav button[data-tab=fusion]').addEventListener('click', () => chargerFusion().catch(err => msgFusion(err.message, false)));
 
 // ---------- ZONES
 let zones = [];
