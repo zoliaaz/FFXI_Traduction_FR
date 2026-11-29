@@ -1,0 +1,48 @@
+{
+ "missions": [
+  {
+   "id": "c877adb8",
+   "nom": "ZM1 - The New Frontier",
+   "extension": "Rise of the Zilart",
+   "zone": 252,
+   "debut": 10020,
+   "fin": 10102,
+   "debut_texte": "Hold it right there, buddy. This ain't no caf<$8869>. What business do you have here?<7F:31>",
+   "fin_texte": "Oh, and here, take this <01:05:33:82:86:80:80>. Think of it as a present from a friend.<7F:31>",
+   "note": ""
+  },
+  {
+   "id": "e07907b0",
+   "nom": "ZM2 - Welcome to Norg",
+   "extension": "Rise of the Zilart",
+   "zone": 252,
+   "debut": 10105,
+   "fin": 10137,
+   "debut_texte": "Arrrg, welcome t'Norg.\nI'm Gilgamesh, the leader of these scallywags. Me daughter's filled me in on your tale.<7F:31>",
+   "fin_texte": "Just knowing that Kam'lanaut is up to no good is a start. If I find out anything new, you will be the first to know.<7F:31>",
+   "note": ""
+  },
+  {
+   "id": "4b447da7",
+   "nom": "ZM3 - Kazham's Chieftainess",
+   "extension": "Rise of the Zilart",
+   "zone": 250,
+   "debut": 9971,
+   "fin": 9974,
+   "debut_texte": "Hah-hah-hah! So Gilgamesh is asking me to let you pass through to the Temple of Uggalepih, is he? That old dog hasn't changed a bit.<7F:31>",
+   "fin_texte": "Here, take this key. It opens the door that leads to the deeper parrrts of the temple.\nHave fun! Hah-hah-hah!<7F:31>",
+   "note": ""
+  },
+  {
+   "id": "ce2dcacd",
+   "nom": "Windurst Mission 1-1 (part 1 (Windurst Port))",
+   "extension": "Windurst",
+   "zone": 240,
+   "debut": 3361,
+   "fin": 3370,
+   "debut_texte": "What are you doing loitering around here all willy-nilly? This is a training room for magic spells. If you're not careful, you'll get fried to a crisp...or worse!<7F:31>",
+   "fin_texte": "Good luck!\n(You'll need it...)<7F:31>",
+   "note": ""
+  }
+ ]
+}
