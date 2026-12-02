@@ -81,6 +81,7 @@ td.date.vieux{color:var(--mod);font-weight:600}
     <button data-tab="zones" class="on">Zones</button>
     <button data-tab="trad">Traduction</button>
     <button data-tab="missions">Missions</button>
+    <button data-tab="menus">Menus</button>
     <button data-tab="fusion">Fusion</button>
     <button data-tab="reglages">Réglages</button>
     <button data-tab="aide">Aide</button>
@@ -211,6 +212,37 @@ td.date.vieux{color:var(--mod);font-weight:600}
 </section>
 
 <!-- ============================== RÉGLAGES -->
+<section id="menus">
+  <div class="card">
+    <h2>Menus des missions (journal de missions)</h2>
+    <p class="muted">Le titre et les « Ordres de mission » de chaque mission ne sont pas dans les DAT de dialogue mais dans des fichiers de menu. Pour chaque lot, indiquez le fichier <b>anglais</b> et le fichier <b>français</b>, depuis le dossier du jeu comme dans POLUtils (ex. <code>ROM\176\70.DAT</code>). L'outil reprend la VF officielle, et vous laisse traduire à la main ce qui n'en a pas.</p>
+    <table><thead><tr><th>Lot</th><th>Anglais</th><th>Français</th><th>État</th><th></th></tr></thead><tbody id="mmPaires"></tbody></table>
+    <div class="row" style="margin-top:10px">
+      <input id="mmNom" placeholder="Nom (ex. Zilart)" style="width:150px">
+      <input id="mmEn" placeholder="Fichier anglais (ex. ROM\176\70.DAT)" style="flex:1;min-width:200px">
+      <input id="mmFr" placeholder="Fichier français (ex. ROM\178\59.DAT)" style="flex:1;min-width:200px">
+      <button class="b2" id="mmAjout">Ajouter / mettre à jour</button>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <label class="muted" title="L'anglais officiel est coupé à la main toutes les ~34 lettres ; la VF officielle ne l'est pas. 0 = ne pas couper.">Couper les lignes à <input id="mmLarg" type="number" min="0" max="80" style="width:70px"> caractères</label>
+      <span class="sep"></span>
+      <button class="b" id="mmGen">Générer les DAT de menus</button>
+      <span class="msg" id="mmMsg"></span>
+    </div>
+  </div>
+  <div class="card" id="mmCard" style="display:none">
+    <h2>Textes du lot « <span id="mmTitre"></span> »</h2>
+    <div class="row">
+      <label>Afficher : <select id="mmFiltre">
+        <option value="a_traduire">À traduire (ni VF ni perso)</option>
+        <option value="perso">Mes traductions</option>
+        <option value="vf">VF officielle</option>
+        <option value="tous">Tout</option></select></label>
+    </div>
+    <div id="mmLignes" style="margin-top:12px"></div>
+  </div>
+</section>
+
 <section id="fusion">
   <div class="card">
     <h2>Importer des traductions d'un autre dossier</h2>
@@ -318,6 +350,71 @@ function rendre(s){
   s.replace(TAG, (m, _g, i) => { out += esc(s.slice(last, i)) + `<span class="chip" title="${esc(m)}" data-t="${esc(m)}">${esc(lab(m))}</span>`; last = i + m.length; });
   return out + esc(s.slice(last));
 }
+
+// ---------- MENUS (journal de missions : fichiers d_msg)
+const MM = {nom: ''};
+function msgMm(t, ok){ const m = $('#mmMsg'); m.textContent = t; m.className = 'msg ' + (ok ? 'ok' : 'err'); }
+async function chargerMenus(){
+  const r = await api('/api/menus');
+  $('#mmLarg').value = r.largeur;
+  $('#mmPaires').innerHTML = r.paires.length ? r.paires.map(p => `<tr data-nom="${esc(p.nom)}" data-en="${esc(p.en)}" data-fr="${esc(p.fr)}">
+    <td><b>${esc(p.nom)}</b></td><td><code>${esc(p.en)}</code></td><td><code>${esc(p.fr)}</code></td>
+    <td>${p.erreur ? `<span class="msg err">${esc(p.erreur)}</span>` : `${p.vf} VF · ${p.perso} perso · <b>${p.a_traduire}</b> à traduire <span class="muted">(sur ${p.utilises})</span>`}</td>
+    <td style="text-align:right;white-space:nowrap"><button class="b2 mmVoir">Textes</button> <button class="b2 mmMod">Modifier</button> <button class="b2 mmSup">Supprimer</button></td></tr>`).join('')
+    : '<tr><td colspan="5" class="muted">Aucun lot : ajoutez-en un ci-dessous.</td></tr>';
+  if (MM.nom && r.paires.some(p => p.nom === MM.nom)) chargerMenuLignes(); else $('#mmCard').style.display = 'none';
+}
+async function chargerMenuLignes(){
+  const r = await api(`/api/menus/lignes?nom=${encodeURIComponent(MM.nom)}&filtre=${$('#mmFiltre').value}`);
+  $('#mmCard').style.display = ''; $('#mmTitre').textContent = MM.nom;
+  const badge = {perso: ['o-perso', 'Perso'], vf: ['o-se', 'VF officielle'], anglais: ['o-anglais', 'Anglais']};
+  $('#mmLignes').innerHTML = r.lignes.map(l => `<div class="ligne" data-cle="${esc(l.cle)}">
+    <div class="tete"><b>#${l.i} · ${esc(l.en_titre)}</b><span class="sp"></span><span class="badge ${badge[l.statut][0]}">${badge[l.statut][1]}</span></div>
+    <div class="cols">
+      <div><div class="lab">Anglais</div><div class="txt">${esc(l.en_desc)}</div></div>
+      <div><div class="lab">VF officielle</div><div class="txt">${l.fr_titre === null ? '<span class="muted">(aucune)</span>' : esc(l.fr_titre) + '\n' + esc(l.fr_desc)}</div></div>
+    </div>
+    <div class="lab" style="margin-top:8px">Ma traduction</div>
+    <input class="mmT" style="width:100%" value="${esc(l.mon_titre)}" placeholder="Titre">
+    <textarea class="mmD" rows="4" style="width:100%;margin-top:4px" placeholder="Ordres de mission :&#10;…">${esc(l.mon_desc)}</textarea>
+    <p><button class="b2 mmSave">Enregistrer</button> <button class="b2 mmReset" ${l.statut === 'perso' ? '' : 'disabled'}>Rétablir la VF</button> <span class="msg"></span></p></div>`).join('')
+    || '<p class="muted">Rien dans ce filtre.</p>';
+}
+$('#mmPaires').onclick = async e => {
+  const tr = e.target.closest('tr'); if (!tr || !tr.dataset.nom) return;
+  if (e.target.closest('.mmVoir')) { MM.nom = tr.dataset.nom; chargerMenuLignes().catch(err => msgMm(err.message, false)); }
+  else if (e.target.closest('.mmMod')) { $('#mmNom').value = tr.dataset.nom; $('#mmEn').value = tr.dataset.en; $('#mmFr').value = tr.dataset.fr; $('#mmNom').dataset.ancien = tr.dataset.nom; }
+  else if (e.target.closest('.mmSup')) {
+    if (!confirm(`Retirer le lot « ${tr.dataset.nom} » de la liste ? (vos traductions restent dans traductions_perso)`)) return;
+    await api('/api/menus/paire/supprimer', {nom: tr.dataset.nom}); if (MM.nom === tr.dataset.nom) MM.nom = ''; chargerMenus();
+  }
+};
+$('#mmAjout').onclick = async () => {
+  try {
+    await api('/api/menus/paire', {nom: $('#mmNom').value, en: $('#mmEn').value, fr: $('#mmFr').value, ancien: $('#mmNom').dataset.ancien || null});
+    MM.nom = $('#mmNom').value.trim(); $('#mmNom').dataset.ancien = ''; $('#mmNom').value = $('#mmEn').value = $('#mmFr').value = '';
+    msgMm('Lot enregistré.', true); chargerMenus();
+  } catch (err) { msgMm(err.message, false); }
+};
+$('#mmLarg').onchange = () => api('/api/menus/reglage', {largeur: +$('#mmLarg').value || 0}).then(() => msgMm('Largeur enregistrée : pensez à regénérer les DAT de menus.', true)).catch(err => msgMm(err.message, false));
+$('#mmFiltre').onchange = () => chargerMenuLignes();
+$('#mmLignes').onclick = async e => {
+  const b = e.target.closest('.mmSave, .mmReset'); if (!b) return;
+  const l = b.closest('.ligne'), m = l.querySelector('.msg');
+  try {
+    if (b.classList.contains('mmSave')) await api('/api/menus/enregistrer', {nom: MM.nom, cle: l.dataset.cle, titre: l.querySelector('.mmT').value, desc: l.querySelector('.mmD').value});
+    else await api('/api/menus/retablir', {nom: MM.nom, cle: l.dataset.cle});
+    chargerMenus();
+  } catch (err) { m.textContent = err.message; m.className = 'msg err'; }
+};
+$('#mmGen').onclick = async () => {
+  try {
+    const r = await api('/api/menus/generer', {});
+    if (!r.lots.length) return msgMm('Aucun lot à générer.', false);
+    msgMm(r.lots.map(x => x.ok ? `${x.nom} : ${x.stats.vf || 0} VF, ${x.stats.perso || 0} perso, ${x.stats.anglais || 0} en anglais${x.stats.refus ? ', ' + x.stats.refus + ' REFUSÉE(S)' : ''} → ${x.sortie}` : `${x.nom} : ${x.erreur}`).join(' · '), r.lots.every(x => x.ok && !(x.stats.refus)));
+  } catch (err) { msgMm(err.message, false); }
+};
+document.querySelector('nav button[data-tab=menus]').addEventListener('click', () => chargerMenus().catch(err => msgMm(err.message, false)));
 
 // ---------- FUSION (import de traductions d'un autre dossier)
 const F = {page: 0, par: 20, cible: '', total: 0};

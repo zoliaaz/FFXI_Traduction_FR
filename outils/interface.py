@@ -28,6 +28,7 @@ from ffxi_dialog import decode, read_dialog, read_raw_entries  # noqa: E402
 import communs as communs_mod  # noqa: E402
 import missions  # noqa: E402
 import fusion_perso  # noqa: E402
+import menus  # noqa: E402
 from traiter_zones import EN_BASE, FR_BASE, is_dialog, signature  # noqa: E402
 from traiter_zones import build as build_dat  # noqa: E402
 from traiter_zones import empreinte as empreinte_dat  # noqa: E402
@@ -581,6 +582,10 @@ class H(BaseHTTPRequestHandler):
             elif u.path == "/api/missions/export":
                 self._json({"format": "traduction-ffxi-missions", "version": 1,
                             "date": datetime.now().strftime("%Y-%m-%d %H:%M"), "missions": missions.lire()})
+            elif u.path == "/api/menus":
+                self._json(menus.lister_paires())
+            elif u.path == "/api/menus/lignes":
+                self._json(menus.lignes(q.get("nom", ""), q.get("filtre", "tous")))
             elif u.path == "/api/fusion/conflits":
                 self._json(fusion_perso.lister(PERSO_DIR(), os.path.join(ROOT(), "fusion"),
                                                int(q.get("offset", 0)), int(q.get("limit", 20)), q.get("cible", "")))
@@ -592,6 +597,8 @@ class H(BaseHTTPRequestHandler):
                 self._json({"erreur": "introuvable"}, 404)
         except KeyError as e:
             self._json({"erreur": str(e).strip("'\"")}, 400)
+        except ValueError as e:  # erreurs de saisie : message tel quel
+            self._json({"erreur": str(e)}, 400)
         except Exception as e:  # noqa: BLE001
             self._json({"erreur": f"{type(e).__name__}: {e}"}, 500)
 
@@ -601,6 +608,23 @@ class H(BaseHTTPRequestHandler):
             d = self._body()
             if u.path == "/api/ligne":
                 self._json(enregistrer(int(d["zone"]), int(d["id"]), d.get("texte", "")))
+            elif u.path == "/api/menus/paire":
+                menus.ajouter_paire(d.get("nom", ""), d.get("en", ""), d.get("fr", ""), d.get("ancien"))
+                self._json({"ok": True})
+            elif u.path == "/api/menus/paire/supprimer":
+                menus.supprimer_paire(d.get("nom", ""))
+                self._json({"ok": True})
+            elif u.path == "/api/menus/enregistrer":
+                menus.enregistrer(d.get("nom", ""), d.get("cle", ""), d.get("titre", ""), d.get("desc", ""))
+                self._json({"ok": True})
+            elif u.path == "/api/menus/retablir":
+                menus.retablir(d.get("nom", ""), d.get("cle", ""))
+                self._json({"ok": True})
+            elif u.path == "/api/menus/reglage":
+                menus.regler_largeur(d.get("largeur", 34))
+                self._json({"ok": True})
+            elif u.path == "/api/menus/generer":
+                self._json(menus.generer())
             elif u.path == "/api/fusion/importer":
                 self._json(fusion_perso.importer(PERSO_DIR(), os.path.join(ROOT(), "fusion"),
                                                  os.path.join(ROOT(), "sauvegardes"), d.get("fichiers", [])))
@@ -666,6 +690,8 @@ class H(BaseHTTPRequestHandler):
                 self._json({"erreur": "introuvable"}, 404)
         except KeyError as e:
             self._json({"erreur": str(e).strip("'\"")}, 400)
+        except ValueError as e:  # erreurs de saisie : message tel quel
+            self._json({"erreur": str(e)}, 400)
         except Exception as e:  # noqa: BLE001
             self._json({"erreur": f"{type(e).__name__}: {e}"}, 500)
 
