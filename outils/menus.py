@@ -226,8 +226,17 @@ def regler_largeur(n):
 def _charger_paire(p):
     h, en, taille = lire(_chemin_jeu(p["en"])[0])
     _, fr, taille_fr = lire(_chemin_jeu(p["fr"])[0])
-    if len(en) != len(fr) or taille != taille_fr:
-        raise ValueError("les fichiers anglais et français n'ont pas le même nombre d'enregistrements")
+    if taille != taille_fr:
+        raise ValueError("les fichiers anglais et français n'ont pas la même taille d'enregistrement")
+    if len(fr) > len(en):
+        raise ValueError(
+            f"le fichier français contient plus d'enregistrements que l'anglais "
+            f"({len(fr)} contre {len(en)})"
+        )
+    # La structure de sortie suit toujours le DAT anglais. Si la VF est plus courte,
+    # les enregistrements manquants sont représentés par None : ils seront traités
+    # comme des traductions absentes et apparaîtront dans « À traduire ».
+    fr.extend([None] * (len(en) - len(fr)))
     return h, en, fr, taille
 
 
@@ -240,8 +249,8 @@ def _lignes(p):
         te = vers_texte(e["titre"])
         if est_remplissage(te):
             continue
-        tf = vers_texte(f["titre"])
-        vf = not est_remplissage(tf)
+        tf = vers_texte(f["titre"]) if f is not None else ""
+        vf = f is not None and not est_remplissage(tf)
         mien = perso.get(te)
         out.append({"i": i, "cle": te, "en_titre": te, "en_desc": vers_texte(e["desc"]),
                     "fr_titre": tf.rstrip("\t").replace("<09>", "").strip() if vf else None,
@@ -317,10 +326,11 @@ def generer_paire(p, largeur):
             out.append(brut)
             stats["remplissage"] += 1
             continue
-        mien, tf = perso.get(te), vers_texte(f["titre"])
+        mien = perso.get(te)
+        tf = vers_texte(f["titre"]) if f is not None else ""
         if mien:
             titre, desc, src = mien["titre"], mien["desc"], "perso"
-        elif not est_remplissage(tf):
+        elif f is not None and not est_remplissage(tf):
             # la VF officielle termine parfois ses titres par une tabulation : retirée
             titre, desc, src = tf.replace("<09>", "").strip(), vers_texte(f["desc"]), "vf"
         else:
