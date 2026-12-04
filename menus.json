@@ -1,0 +1,40 @@
+{
+ "paires": [
+  {
+   "nom": "Mission - Zilart",
+   "en": "ROM/176/70.DAT",
+   "fr": "ROM/178/59.DAT"
+  },
+  {
+   "nom": "Mission - Whitegate",
+   "en": "ROM/176/73.DAT",
+   "fr": "ROM/178/62.DAT"
+  },
+  {
+   "nom": "Mission - Windurst",
+   "en": "ROM/176/69.DAT",
+   "fr": "ROM/178/58.DAT"
+  },
+  {
+   "nom": "Mission - Bastok",
+   "en": "ROM/176/68.DAT",
+   "fr": "ROM/178/57.DAT"
+  },
+  {
+   "nom": "Mission - San d'Oria",
+   "en": "ROM/176/67.DAT",
+   "fr": "ROM/178/56.DAT"
+  },
+  {
+   "nom": "Mission - CoP",
+   "en": "ROM/176/71.DAT",
+   "fr": "ROM/178/60.DAT"
+  },
+  {
+   "nom": "Mission - WoG",
+   "en": "ROM/196/7.DAT",
+   "fr": "ROM/196/13.DAT"
+  }
+ ],
+ "largeur": 34
+}
